@@ -39,6 +39,14 @@ export async function listarTalleres() {
   return talleres.map(presentarTaller);
 }
 
+export async function listarDisponibles() {
+  const talleres = await Taller.find({
+    fechaInicio: { $gt: new Date() },
+    $expr: { $lt: [{ $size: '$inscriptos' }, '$cupo'] },
+  }).sort({ fechaInicio: 1, _id: 1 });
+  return talleres.map(presentarTaller);
+}
+
 export async function crearTaller(body) {
   const datos = validarNuevoTaller(body);
   const taller = await Taller.create({ ...datos, inscriptos: [] });
