@@ -2,7 +2,9 @@ import { AppError } from '../utils/AppError.js';
 
 export function errorHandler(err, _req, res, _next) {
   if (err instanceof AppError) {
-    return res.status(err.status).json({ error: { code: err.code, message: err.message } });
+    const error = { code: err.code, message: err.message };
+    if (err.fields) error.fields = err.fields;
+    return res.status(err.status).json({ error });
   }
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: { code: 'DATOS_INVALIDOS', message: 'El cuerpo de la request no es un JSON válido.' } });
