@@ -34,6 +34,11 @@ function validarNuevoTaller(body) {
   return { nombre: nombre.trim(), descripcion: descripcion.trim(), cupo, fechaInicio: fecha };
 }
 
+export async function listarTalleres() {
+  const talleres = await Taller.find().sort({ fechaInicio: 1, _id: 1 });
+  return talleres.map(presentarTaller);
+}
+
 export async function crearTaller(body) {
   const datos = validarNuevoTaller(body);
   const taller = await Taller.create({ ...datos, inscriptos: [] });
