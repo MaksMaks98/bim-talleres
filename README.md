@@ -24,11 +24,12 @@ node --env-file=.env src/server.js
 ### Variables de entorno
 - `PORT`: puerto de la API.
 - `MONGODB_URI`: conexión a MongoDB.
+- `CORS_ORIGIN`: origen del frontend autorizado a llamar a la API (por ejemplo `http://localhost:5173`). Sin configurar, no se permite ningún origen.
 - `JWT_SECRET`: clave para firmar los tokens. Usá un valor largo y aleatorio.
 - `ADMIN_EMAIL`: email de la responsable de BIM (única cuenta, sin registro).
 - `ADMIN_PASSWORD_HASH`: hash generado con `npm run hash-password`.
 
-`.env` está ignorado por Git. No subas claves ni hashes reales. `CORS_ORIGIN` figura en `.env.example`, pero todavía no se usa.
+`.env` está ignorado por Git. No subas claves ni hashes reales.
 
 ### Tests
 ```bash
