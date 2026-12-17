@@ -1,0 +1,117 @@
+# Prompts usados
+
+Prompts principales, en orden. Los marcados como "sin usar" se completan con el resultado real después de ejecutarlos.
+
+| # | Prompt | Dónde | Estado |
+|---|---|---|---|
+| 1 | Planificar y definir la app | claude.ai | Usado |
+| 2 | Backend completo, generado con ayuda de Claude | Claude Code | Sin usar |
+| 3 | Revisión con el subagente revisor | Claude Code | Sin usar |
+| 4 | Documentar la API | Claude Code | Sin usar |
+
+## Prompt 1 · Planificar con preguntas previas
+
+**Lo que escribí:**
+
+> Opción A · Inscripción a talleres es la escogida. Contexto: inscripción a talleres de encuadernación artesanal, diseño e impresión de productos de encuadernación en general. Vamos a adaptar todo lo requerido en la consigna a un emprendimiento real personal, Bim. […] Analiza la info proporcionada. Elabora el plan. Pregunta lo que sea necesario.
+
+**Preguntas de Claude y mis respuestas:**
+
+| Pregunta | Mi respuesta |
+|---|---|
+| ¿Qué plazo hay? | Prórroga hasta el viernes 18 de diciembre |
+| ¿Dónde se programa? | En Claude Code, en mi PC, con prompts armados en claude.ai |
+| ¿Qué pasa con los talleres que ya empezaron: no aceptan inscripciones o solo importa el cupo? | Ambos. Los talleres van a ser virtuales sincrónicos |
+| ¿Sin login o con clave para crear talleres? | Con login mínimo, local, lo más parecido posible al resultado productivo |
+| ¿Contenido real o de ejemplo? | 3 o 4 talleres reales, con paleta y logo |
+
+**Resultado:** las historias de `docs/historias.md`, los `CLAUDE.md` y el prompt 2.
+
+## Prompt 2 · Backend completo
+
+```text
+# Objetivo
+Implementar el backend de BIM · Talleres a partir de las historias HU-01 a HU-07 de
+docs/historias.md, con tests de integración desde el inicio.
+
+# Contexto
+- Repo nuevo: solo existen los CLAUDE.md, docs/, .gitignore y los .env.example.
+- Stack: Node.js + Express + Mongoose, ESM, Vitest + Supertest.
+- Respetá el CLAUDE.md raíz y backend/CLAUDE.md.
+- Las historias también están en mi tablero de Trello "Bim - Talleres de Encuadernación".
+  Si no tenés conexión con Trello, avisame y usá docs/historias.md.
+
+# Diseño de la API
+- GET  /api/health                      → 200, con el estado de la base
+- POST /api/auth/login                  → 200 { data: { token } } | 400 | 401
+- POST /api/talleres                    → 201 | 400 | 401 (requiere sesión)
+- GET  /api/talleres                    → 200, por fecha de inicio ascendente
+- GET  /api/talleres/disponibles        → 200, no iniciados y con lugares > 0
+- POST /api/talleres/:id/inscripciones  → 201 | 400 | 404 | 409. Cuerpo: { nombre, email }
+- POST /api/talleres/:id/bajas          → 200 | 400 | 404. Cuerpo: { email }
+- GET  /api/talleres/:id/inscriptos     → 200 | 400 | 401 | 404 (requiere sesión)
+
+- Códigos de error: DATOS_INVALIDOS, ID_INVALIDO, CREDENCIALES_INVALIDAS, NO_AUTORIZADO,
+  TALLER_NO_ENCONTRADO, NO_INSCRIPTA, TALLER_INICIADO, YA_INSCRIPTA, CUPO_COMPLETO,
+  ERROR_INTERNO.
+- Los talleres en respuestas públicas llevan lugaresDisponibles y nunca inscriptos.
+- Inscripción: una sola actualización condicional en MongoDB que exija a la vez taller no
+  iniciado, email no inscripto y cupo libre. Si no modifica nada, buscá el motivo en este
+  orden: no existe, ya empezó, ya está inscripta, cupo completo.
+- Login: una única cuenta administradora, sin registro. ADMIN_EMAIL y ADMIN_PASSWORD_HASH
+  salen del entorno. Hash con scrypt del módulo crypto de Node. JWT firmado con JWT_SECRET
+  y vencimiento de 2 horas. Agregá "npm run hash-password", que pida la contraseña por
+  consola sin mostrarla ni guardarla.
+
+# Forma de trabajo
+1. Mostrame el plan: modelo, endpoints, archivos por capa, dependencias con su motivo, cómo
+   vas a aislar la base en los tests y cómo vas a controlar la fecha actual en los tests.
+   Antes de proponer una base en memoria, revisá el espacio libre del disco. Esperá mi
+   aprobación.
+2. Después, en este orden: HU-06, HU-01, HU-02, HU-03, HU-04, HU-05, HU-07. Por cada una:
+   a. Escribí los tests de todos sus criterios y los casos borde.
+   b. Ejecutá npm test y mostrame que fallan por el motivo esperado.
+   c. Implementá lo mínimo necesario respetando las capas.
+   d. Ejecutá npm test hasta que pasen todos.
+   e. Resumen corto y mensaje de commit propuesto. Detenete y esperá mi OK.
+
+# Restricciones
+- Si un test falla, no lo modifiques: corregí el código. Si creés que está mal, explicame.
+- No agregues endpoints, campos ni funcionalidades que no estén acá.
+- Pedime permiso antes de instalar cualquier librería.
+- Los tests nunca usan la base de desarrollo.
+- Ningún secreto en el código ni en el chat. No leas ni muestres los .env.
+- No toques el frontend.
+
+# Formato de salida
+Plan primero. Después, un bloque por historia: tests escritos, resultado en rojo, archivos
+implementados, resultado en verde y commit propuesto.
+
+# Terminado cuando
+- Todos los tests pasan y cada criterio de backend de las siete historias tiene su test.
+- Hay un test con un solo lugar y dos inscripciones simultáneas: entra una sola.
+- Un test comprueba que ninguna respuesta pública incluye nombres ni emails de inscriptos.
+- Al final, mostrame npm test completo y cerrá los procesos que queden corriendo.
+```
+
+**Qué ajusté del plan que propuso Claude:** _completar_
+
+**Captura del plan:** _completar_
+
+## Prompt 3 · Revisión del backend
+
+```text
+Usá el subagente revisor para revisar backend/src contra los CLAUDE.md y los criterios de
+docs/historias.md. Listá cada problema con archivo, línea, gravedad y sugerencia.
+No apliques cambios.
+```
+
+**Qué encontró y qué decidí corregir:** _completar_
+
+## Prompt 4 · Documentar la API
+
+```text
+Generá docs/api.md: para cada endpoint, método, ruta, si requiere sesión, cuerpo esperado,
+respuestas posibles con su código y un ejemplo de cada una. Incluí el formato de errores.
+Basate en el código y los tests reales, no en el plan. Mostrame el archivo antes de crearlo.
+```
