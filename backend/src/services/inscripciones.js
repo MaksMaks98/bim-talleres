@@ -1,19 +1,14 @@
 import Taller from '../models/Taller.js';
 import { AppError } from '../utils/AppError.js';
+import { esEmailValido, normalizarEmail } from '../utils/email.js';
 import { validarId } from '../utils/ids.js';
 import { presentarTaller } from './talleres.js';
-
-const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export function normalizarEmail(email) {
-  return email.trim().toLowerCase();
-}
 
 function validarInscripcion(body) {
   const { nombre, email } = body ?? {};
   const fields = {};
   if (typeof nombre !== 'string' || !nombre.trim()) fields.nombre = 'El nombre es obligatorio.';
-  if (typeof email !== 'string' || !EMAIL_VALIDO.test(email.trim())) fields.email = 'Ingresá un email válido.';
+  if (!esEmailValido(email)) fields.email = 'Ingresá un email válido.';
   if (Object.keys(fields).length > 0) {
     throw new AppError(400, 'DATOS_INVALIDOS', 'Hay datos inválidos.', fields);
   }

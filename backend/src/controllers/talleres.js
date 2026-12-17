@@ -1,5 +1,6 @@
 import { crearTaller, listarTalleres } from '../services/talleres.js';
 import { inscribir } from '../services/inscripciones.js';
+import { darDeBaja } from '../services/bajas.js';
 
 export async function crearTallerController(req, res, next) {
   try {
@@ -22,6 +23,15 @@ export async function inscribirController(req, res, next) {
   try {
     const taller = await inscribir(req.params.id, req.body);
     res.status(201).json({ data: taller });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function bajaController(req, res, next) {
+  try {
+    const taller = await darDeBaja(req.params.id, req.body);
+    res.status(200).json({ data: taller });
   } catch (err) {
     next(err);
   }
