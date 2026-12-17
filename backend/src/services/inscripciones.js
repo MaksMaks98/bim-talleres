@@ -15,6 +15,13 @@ function validarInscripcion(body) {
   return { nombre: nombre.trim(), email: normalizarEmail(email) };
 }
 
+export async function listarInscriptos(id) {
+  validarId(id);
+  const taller = await Taller.findById(id).select('inscriptos').lean();
+  if (!taller) throw new AppError(404, 'TALLER_NO_ENCONTRADO', 'El taller no existe.');
+  return taller.inscriptos.map(({ nombre, email }) => ({ nombre, email }));
+}
+
 export async function inscribir(id, body) {
   validarId(id);
   const { nombre, email } = validarInscripcion(body);
