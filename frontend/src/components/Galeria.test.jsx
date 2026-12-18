@@ -41,4 +41,14 @@ describe('galería de trabajos (HU-08)', () => {
     expect(screen.getByText('1 de 8')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /reproducir/i })).toBeInTheDocument();
   });
+
+  it('abre la hoja de la solapa que elegís y deja de pasar sola', () => {
+    vi.useFakeTimers();
+    render(<Galeria />);
+    apretar('Jardín');
+    pasar(20000);
+    expect(screen.getByText('8 de 8')).toBeInTheDocument();
+    expect(foto()).toMatch(/gatos/i);
+    expect(screen.getByRole('button', { name: 'Jardín' })).toHaveAttribute('aria-pressed', 'true');
+  });
 });

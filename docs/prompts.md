@@ -157,3 +157,11 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 **Revisión del plan:** como el repositorio y la página son públicos, pedí dejar afuera las fotos con nombres. También quedaron afuera las de personajes de terceros y las dudosas.
 
 **Resultado:** HU-08, colores del logo, Sacramento y Nunito Sans, 8 fotos livianas sin metadatos y animaciones que respetan "reducir movimiento".
+
+**Rediseño con solapas (18/12/2026).** Después de ver la primera versión pasé cuatro imágenes de referencia:
+
+> me gusta la idea de las solapas o pestañas similares a las que se ven en las agendas para generar la animacion entre las imagenes del carrusel. Adpta todo los tamaños para que sean acorde a la estetica. El logo quedó demasiado grande.
+
+**Revisión del plan:** pregunté qué librerías convenían y pedí repasar el material del curso. No recomienda ninguna y pide CSS plano, así que se hizo sin librerías.
+
+**Resultado:** galería con solapas (arriba en el celular), talleres como fichas con recuadro de fecha, encabezado y logo más chicos.

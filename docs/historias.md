@@ -78,5 +78,6 @@ Historia que sumé el 18/12/2026, junto con la identidad visual (logo, colores y
 
 - [ ] La pantalla de talleres muestra una galería con fotos, cada una con su descripción para lectores de pantalla.
 - [ ] Se puede avanzar, retroceder y pausar, también con teclado y desde el celular.
+- [ ] Cada foto tiene una solapa con nombre, como los separadores de una agenda, que la abre. **Cambio que solicité el 18/12/2026 con imágenes de referencia.**
 - [ ] No se mueve sola si la persona pidió reducir el movimiento.
 - [ ] Ninguna foto muestra nombres de clientes.
