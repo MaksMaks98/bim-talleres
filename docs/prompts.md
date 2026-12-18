@@ -149,3 +149,11 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 **Antes de aprobarlo,** Claude me advirtió que quienes se inscriben no tienen cuenta, así que solo se puede saber lo hecho desde ese navegador: desde otro dispositivo el botón no aparece. Aprobé el plan sabiendo eso, incluido cambiar el punto de partida de tres tests que esperaban ver el botón sin haberse inscripto.
 
 **Resultado:** tests primero; criterio nuevo en HU-04.
+
+**Identidad visual y galería (18/12/2026).** Pasé el logo y las fotos:
+
+> te paso el logo, la tipografia puedes usar una palo seco que se lea bien, alguna script para titulos, fina delicada acorde al logo. te paso tambien imagenes para que sumes una galeria o carrucel. Agrega animaciones leves de movimiento.
+
+**Revisión del plan:** como el repositorio y la página son públicos, pedí dejar afuera las fotos con nombres. También quedaron afuera las de personajes de terceros y las dudosas.
+
+**Resultado:** HU-08, colores del logo, Sacramento y Nunito Sans, 8 fotos livianas sin metadatos y animaciones que respetan "reducir movimiento".

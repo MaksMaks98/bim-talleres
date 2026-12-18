@@ -1,26 +1,65 @@
+/* Paleta tomada del logo de BIM. */
 :root {
-  --fondo: #faf6f0;
-  --tarjeta: #ffffff;
-  --texto: #33261f;
-  --acento: #8a4b32;
-  --borde: #e2d5c6;
-  --error: #a3261b;
+  --fondo: #1d212a;
+  --tarjeta: #272c39;
+  --texto: #eeeff7;
+  --suave: #c3c4dc;
+  --acento: #d4d5ea;
+  --violeta: #9394b3;
+  --borde: #454a60;
+  --error: #ffb4ab;
+  --titulo: 'Sacramento', cursive;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fondo); color: var(--texto); font-family: system-ui, sans-serif; line-height: 1.5; }
-header, main { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
-nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; border-bottom: 1px solid var(--borde); padding-bottom: 0.75rem; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: 'Nunito Sans', system-ui, sans-serif; line-height: 1.6; }
+header, main { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+header { text-align: center; }
+h1 { display: flex; flex-direction: column; align-items: center; margin: 1rem 0 0.5rem; }
+h1 img { width: 9rem; height: auto; }
+h1 span, h2 { font-family: var(--titulo); font-weight: 400; color: var(--acento); }
+h1 span { font-size: 2.25rem; line-height: 1.2; }
+h2 { font-size: 2.75rem; line-height: 1.2; margin: 1.5rem 0 0.75rem; }
+h3 { font-size: 1.2rem; line-height: 1.35; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; align-items: center; border-bottom: 1px solid var(--borde); padding-bottom: 0.75rem; }
 a { color: var(--acento); }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+main { padding-bottom: 3rem; }
+
+.galeria { margin-top: 1.5rem; }
+.galeria figure { margin: 0; text-align: center; }
+.galeria img { display: block; width: 100%; height: clamp(15rem, 55vw, 26rem); object-fit: cover; border-radius: 14px; border: 1px solid var(--borde); }
+.galeria figcaption { color: var(--suave); font-size: 0.9rem; margin-top: 0.4rem; }
+.controles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
+
 .talleres { list-style: none; padding: 0; }
-.taller { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+.taller { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem; }
 .taller h3 { margin-top: 0; }
+.fecha { color: var(--suave); }
 .acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-button { font: inherit; padding: 0.5rem 1rem; border: 1px solid var(--acento); border-radius: 6px; background: var(--acento); color: #fff; cursor: pointer; }
-button.secundario { background: transparent; color: var(--acento); }
+button { font: inherit; font-weight: 600; padding: 0.55rem 1.2rem; border: 1px solid var(--acento); border-radius: 999px; background: var(--acento); color: var(--fondo); cursor: pointer; }
+button.secundario { background: transparent; color: var(--acento); border-color: var(--violeta); }
 button:disabled { opacity: 0.6; cursor: wait; }
 form { margin-top: 1rem; }
 .campo { display: flex; flex-direction: column; margin-bottom: 0.75rem; }
-.campo input, .campo textarea { font: inherit; padding: 0.5rem; border: 1px solid var(--borde); border-radius: 6px; }
+.campo input, .campo textarea { font: inherit; color: var(--texto); background: var(--fondo); padding: 0.55rem 0.75rem; border: 1px solid var(--violeta); border-radius: 8px; }
+input[type='checkbox'] { accent-color: var(--violeta); }
 .filtro { display: inline-flex; gap: 0.5rem; margin-bottom: 1rem; }
 .error { color: var(--error); }
-.aviso { border-left: 4px solid var(--acento); background: var(--tarjeta); padding: 0.75rem; }
+.aviso { border-left: 4px solid var(--violeta); background: var(--tarjeta); padding: 0.75rem; border-radius: 6px; }
+
+/* Movimiento leve, solo si la persona no pidió reducirlo. */
+@media (prefers-reduced-motion: no-preference) {
+  h1 img { animation: flotar 6s ease-in-out infinite; }
+  .galeria img { animation: aparecer 0.8s ease both; }
+  .taller { animation: subir 0.6s ease both; transition: transform 0.2s, border-color 0.2s; }
+  .taller:nth-child(2) { animation-delay: 0.1s; }
+  .taller:nth-child(n + 3) { animation-delay: 0.2s; }
+  .taller:hover { transform: translateY(-3px); border-color: var(--violeta); }
+  button { transition: transform 0.15s, filter 0.15s; }
+  button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); }
+}
+@keyframes flotar { 50% { transform: translateY(-4px); } }
+@keyframes aparecer { from { opacity: 0; transform: scale(1.02); } }
+@keyframes subir { from { opacity: 0; translate: 0 12px; } }

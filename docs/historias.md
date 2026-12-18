@@ -70,3 +70,13 @@ Los talleres son virtuales y sincrónicos: empiezan en una fecha y hora determin
 - [ ] Con sesión, se ven nombre y email de cada persona inscripta.
 - [ ] Sin sesión válida, responde 401 y no expone datos.
 - [ ] Si no hay inscripciones, se muestra un mensaje; si el taller no existe, responde 404.
+
+## HU-08 Ver trabajos de BIM
+**Como** visitante **quiero** ver fotos de trabajos de BIM **para** conocer su estilo antes de inscribirme.
+
+Historia que sumé el 18/12/2026, junto con la identidad visual (logo, colores y tipografías).
+
+- [ ] La pantalla de talleres muestra una galería con fotos, cada una con su descripción para lectores de pantalla.
+- [ ] Se puede avanzar, retroceder y pausar, también con teclado y desde el celular.
+- [ ] No se mueve sola si la persona pidió reducir el movimiento.
+- [ ] Ninguna foto muestra nombres de clientes.
