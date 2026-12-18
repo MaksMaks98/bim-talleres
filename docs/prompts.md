@@ -165,3 +165,19 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 **Revisión del plan:** pregunté qué librerías convenían y pedí repasar el material del curso. No recomienda ninguna y pide CSS plano, así que se hizo sin librerías.
 
 **Resultado:** galería con solapas (arriba en el celular), talleres como fichas con recuadro de fecha, encabezado y logo más chicos.
+
+**Diseño adaptable en escritorio (18/12/2026).** Lo detecté revisando la app publicada:
+
+> me gustaria que la pagina sea mar responsive, es decir que en el escritorio se muestre mas apaisada mientras que en celular ahora checkie y se ve correcto, pero en la version de escritorio es como que se ve todo muy colapsado, con margenes muy grandes a los costados. Me gustaria que el carrucel sea responsive y que los cursos puedan salir en cuadrilla de 3 columnas. Dime que modificarias y porque
+
+**Revisión del plan:** pedí primero qué se iba a modificar y por qué, y recién después aprobé aplicarlo en una rama aparte (`feature/improvements`), sin PR todavía.
+
+**Resultado:** ancho de hasta 1200 px, talleres en grilla, galería proporcional y solapas arriba en pantallas intermedias. El celular no se modificó.
+
+**Controles de la galería más chicos (18/12/2026).**
+
+> achicalos al 50% de lo actual
+
+**Antes de aplicarlo:** había pedido un 30% del tamaño; Claude me advirtió que así el texto no se leía y elegí el 50%.
+
+**Resultado:** los botones Anterior, Siguiente, Pausar y el contador quedaron a la mitad. Después ajusté yo en el celular la letra (12 px) y la separación para que se lean mejor.

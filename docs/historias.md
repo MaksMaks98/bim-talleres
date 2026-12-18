@@ -29,6 +29,8 @@ Los talleres son virtuales y sincrónicos: empiezan en una fecha y hora determin
 - [ ] Se ordenan por fecha de inicio, del más próximo al más lejano.
 - [ ] Hay un indicador de carga, un mensaje si no hay talleres y un error legible si la API falla.
 - [ ] La respuesta pública no incluye nombres ni emails de personas inscriptas.
+- [ ] La página aprovecha el ancho: en escritorio los talleres se ven en hasta 3 columnas, en tablet en 2 y en celular en 1, y la galería se adapta. **Cambio que solicité el 18/12/2026 al revisar la app.**
+- [ ] Los controles de la galería son compactos. **Cambio que solicité el 18/12/2026.**
 
 ## HU-03 Inscribirme en un taller
 **Como** persona interesada **quiero** inscribirme **para** reservar mi lugar.
