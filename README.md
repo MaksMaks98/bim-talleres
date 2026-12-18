@@ -6,24 +6,43 @@ App de inscripción a los talleres virtuales sincrónicos de BIM (encuadernació
 - **API:** https://bim-talleres-9be6.vercel.app/api/health
 - **Tablero:** https://trello.com/b/0wTNyq0S
 
-**Estado:** HU-01 a HU-06 completas. HU-07 (opcional) está en la API, sin pantalla.
+**Estado:** HU-01 a HU-06 y HU-08 (identidad visual y galería) completas. HU-07 (opcional) está en la API, sin pantalla.
 
 ## Stack
 MongoDB + Express + React (Vite) + Node.js. JavaScript con ESM. Tests con Vitest y Supertest.
 
-## Requisitos
-- Node.js 20.6 o superior (probado con 22).
-- MongoDB, local o en la nube.
+## Levantarlo en tu computadora
+
+Los mismos pasos sirven en Windows y en Linux. Probado con Node 22.16 en Windows 10 y en Ubuntu 26.04 (WSL).
+
+### Requisitos
+- Git.
+- Node.js 22.13 o superior (22 LTS o 24). Con `nvm` en Linux alcanza `nvm install`; en Windows, `nvm install 22.16.0` y `nvm use 22.16.0`.
+- MongoDB: local (puerto 27017) o un cluster de MongoDB Atlas. Para correr los tests no hace falta.
+
+```bash
+git clone https://github.com/MaksMaks98/bim-talleres.git
+cd bim-talleres
+```
 
 ## Backend
 
 ```bash
 cd backend
 npm install
-cp .env.example .env     # completá los valores (ver abajo)
+cp .env.example .env     # en el Símbolo del sistema (cmd): copy .env.example .env
 npm run hash-password    # pide la contraseña sin mostrarla e imprime el hash
+```
+
+Abrí `backend/.env`, pegá el hash en `ADMIN_PASSWORD_HASH` y completá el resto (ver abajo). Después:
+
+```bash
 node --env-file=.env src/server.js
 ```
+
+Para comprobarlo, abrí http://localhost:3000/api/health: tiene que decir `"db":"connected"`.
+
+En la pantalla de ingreso va la contraseña que escribiste, **no** el hash. En Windows, corré `hash-password` en PowerShell o `cmd`: algunas terminales de Git Bash no permiten escribir la contraseña oculta.
 
 ### Variables de entorno
 - `PORT`: puerto de la API.
@@ -39,7 +58,7 @@ node --env-file=.env src/server.js
 ```bash
 npm test
 ```
-Usan una base MongoDB en memoria: nunca tocan la base de desarrollo ni la de producción. La primera vez descargan el binario de MongoDB 7.0.14.
+Usan una base MongoDB en memoria: nunca tocan la base de desarrollo ni la de producción. La primera vez descargan el binario de MongoDB 7.0.14, así que necesitan conexión y pueden tardar.
 
 ### API
 - `GET /api/health`: estado de la API y de la base.
@@ -68,12 +87,12 @@ Las rutas con sesión piden `Authorization: Bearer <token>`.
 
 ## Frontend
 
-Con el backend corriendo, en otra terminal:
+Con el backend corriendo, en otra terminal, desde la carpeta del repositorio:
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env     # VITE_API_URL: dirección de la API
+cp .env.example .env     # en cmd: copy. VITE_API_URL ya apunta a http://localhost:3000
 npm run dev              # http://localhost:5173
 ```
 
