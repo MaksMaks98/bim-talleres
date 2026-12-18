@@ -105,4 +105,30 @@ describe('pantalla de talleres', () => {
     await userEvent.click(screen.getByRole('button', { name: /confirmar baja/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent('no está inscripto');
   });
+
+  it('si otra persona tomó el último lugar, actualiza la lista y explica el motivo (HU-05)', async () => {
+    getTalleres
+      .mockResolvedValueOnce([{ ...taller, lugaresDisponibles: 1 }])
+      .mockResolvedValue([{ ...taller, lugaresDisponibles: 0 }]);
+    inscribir.mockRejectedValue(errorApi('El cupo ya se completó.', { status: 409, code: 'CUPO_COMPLETO' }));
+    render(<TalleresPage />);
+    await userEvent.click(await screen.findByRole('button', { name: /inscribirme/i }));
+    await userEvent.click(screen.getByRole('button', { name: /confirmar inscripción/i }));
+    expect(await screen.findByText(/completo$/i, { selector: '.taller p' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /inscribirme/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('El cupo ya se completó.');
+    expect(screen.getByRole('alert')).toHaveFocus();
+  });
+
+  it('en "con lugar", el taller que se llenó desaparece y el motivo sigue a la vista', async () => {
+    getTalleres.mockResolvedValueOnce([taller]).mockResolvedValueOnce([taller]).mockResolvedValue([]);
+    inscribir.mockRejectedValue(errorApi('El cupo ya se completó.', { status: 409, code: 'CUPO_COMPLETO' }));
+    render(<TalleresPage />);
+    await screen.findByRole('heading', { name: taller.nombre });
+    await userEvent.click(screen.getByRole('checkbox', { name: /con lugar/i }));
+    await userEvent.click(await screen.findByRole('button', { name: /inscribirme/i }));
+    await userEvent.click(screen.getByRole('button', { name: /confirmar inscripción/i }));
+    expect(await screen.findByText(/no hay talleres con lugar/i)).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('El cupo ya se completó.');
+  });
 });
