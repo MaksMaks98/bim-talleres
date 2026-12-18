@@ -2,7 +2,11 @@
 
 App de inscripción a los talleres virtuales sincrónicos de BIM (encuadernación artesanal, diseño e impresión). Entregable final de Pilar Tecno, Opción A.
 
-**Estado:** el backend está completo (HU-01 a HU-07, con tests). El frontend está pendiente.
+- **App:** https://bim-talleres.vercel.app
+- **API:** https://bim-talleres-9be6.vercel.app/api/health
+- **Tablero:** https://trello.com/b/0wTNyq0S
+
+**Estado:** HU-01 a HU-06 completas. HU-07 (opcional) está en la API, sin pantalla.
 
 ## Stack
 MongoDB + Express + React (Vite) + Node.js. JavaScript con ESM. Tests con Vitest y Supertest.
@@ -62,5 +66,34 @@ Las rutas con sesión piden `Authorization: Bearer <token>`.
 ### Estructura (`backend/src`)
 `routes/` → `controllers/` → `services/` → `models/`, más `middlewares/` (sesión y errores), `config/` y `utils/`. `app.js` exporta la app y `server.js` la levanta.
 
+## Frontend
+
+Con el backend corriendo, en otra terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env     # VITE_API_URL: dirección de la API
+npm run dev              # http://localhost:5173
+```
+
+`VITE_API_URL` es pública: no pongas nada secreto en variables `VITE_`. El backend tiene que tener `CORS_ORIGIN=http://localhost:5173`.
+
+Tests de componentes: `npm test`.
+
+## Deploy
+
+Dos proyectos de Vercel sobre este repositorio, con la base en MongoDB Atlas.
+
+| Proyecto | Root Directory | Variables (en Production) |
+|---|---|---|
+| Backend | `backend` | `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `CORS_ORIGIN` |
+| Frontend | `frontend` | `VITE_API_URL` |
+
+En Atlas, Network Access tiene que permitir las conexiones de Vercel (`0.0.0.0/0`).
+
+## Cómo usamos la IA
+Historias en Trello, reglas en los `CLAUDE.md`, plan antes de código, tests primero y revisión con un subagente. Ver [`docs/prompts.md`](docs/prompts.md).
+
 ## Documentación
-Historias de usuario y decisiones en [`docs/historias.md`](docs/historias.md). Las reglas del proyecto están en `CLAUDE.md`.
+API en [`docs/api.md`](docs/api.md). Historias de usuario y decisiones en [`docs/historias.md`](docs/historias.md). Las reglas del proyecto están en `CLAUDE.md`.

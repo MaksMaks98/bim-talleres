@@ -1,13 +1,14 @@
 # Prompts usados
 
-Prompts principales, en orden. Los marcados como "sin usar" se completan con el resultado real después de ejecutarlos.
+Prompts principales, en orden.
 
 | # | Prompt | Dónde | Estado |
 |---|---|---|---|
 | 1 | Planificar y definir la app | claude.ai | Usado |
-| 2 | Backend completo, generado con ayuda de Claude | Claude Code | Sin usar |
-| 3 | Revisión con el subagente revisor | Claude Code | Sin usar |
-| 4 | Documentar la API | Claude Code | Sin usar |
+| 2 | Backend completo, generado con ayuda de Claude | Claude Code | Usado |
+| 3 | Revisión con el subagente revisor | Claude Code | Usado, sobre backend y frontend |
+| 4 | Documentar la API | Claude Code | No se ejecutó aparte: Claude escribió `docs/api.md` al cerrar el backend |
+| 5 | Frontend y deploy | Claude Code | Pedidos cortos sobre un plan aprobado |
 
 ## Prompt 1 · Planificar con preguntas previas
 
@@ -94,7 +95,10 @@ implementados, resultado en verde y commit propuesto.
 - Al final, mostrame npm test completo y cerrá los procesos que queden corriendo.
 ```
 
-**Qué ajusté del plan que propuso Claude:** _completar_
+**Qué ajusté del plan que propuso Claude:**
+- Aprobé usar una base en memoria para los tests.
+- El plan no incluía CORS; se agregó después, con sus tests.
+- Al ver el cronograma prioricé el deploy antes que los estilos y decidí no recortar la administración.
 
 **Captura del plan:** _completar_
 
@@ -106,7 +110,17 @@ docs/historias.md. Listá cada problema con archivo, línea, gravedad y sugerenc
 No apliques cambios.
 ```
 
-**Qué encontró y qué decidí corregir:** _completar_
+El texto de arriba es el que estaba previsto. La revisión se ejecutó con un pedido equivalente, redactado por Claude, que incluyó también `frontend/src`.
+
+**Qué encontró:** 6 problemas, ninguno grave.
+1. La lista no se actualizaba si se rechazaba una inscripción.
+2. La confirmación no se anuncia y puede quedar fuera de la vista en el celular.
+3. Un año de 6 dígitos mostraría un error técnico.
+4. La API acepta fechas sin zona horaria o inexistentes.
+5. Un cuerpo demasiado grande responde 500.
+6. HU-07 no tiene pantalla.
+
+**Qué decidí corregir:** el 1 (incumplía HU-05). Primero 2 tests que fallaron y después el código: commit `fix(HU-05)`, PR #7. Los demás quedan como pendientes conocidos.
 
 ## Prompt 4 · Documentar la API
 
@@ -115,3 +129,13 @@ Generá docs/api.md: para cada endpoint, método, ruta, si requiere sesión, cue
 respuestas posibles con su código y un ejemplo de cada una. Incluí el formato de errores.
 Basate en el código y los tests reales, no en el plan. Mostrame el archivo antes de crearlo.
 ```
+
+## Prompt 5 · Frontend y deploy
+
+No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.md` y un plan aprobado. Mis pedidos fueron cortos, por ejemplo:
+
+> vamos a intentar avanzar hoy lo mas posible
+
+> tema credenciales, nada expuesto en git. Especial cuidado con eso
+
+**Qué pasó en el deploy:** las variables habían quedado en `Development` en lugar de `Production`, el backend no apuntaba a la carpeta `backend` y Atlas no permitía conexiones desde Vercel. Se diagnosticó con pruebas sobre las direcciones publicadas y con los logs de Vercel.
