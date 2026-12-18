@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Galeria from '../components/Galeria.jsx';
 import TallerCard from '../components/TallerCard.jsx';
 import { useTalleres } from '../hooks/useTalleres.js';
 import { useMisInscripciones } from '../hooks/useMisInscripciones.js';
@@ -51,6 +52,7 @@ export default function TalleresPage() {
 
   return (
     <>
+      <Galeria />
       <h2>Talleres</h2>
       <label className="filtro">
         <input type="checkbox" checked={soloDisponibles} onChange={(e) => setSoloDisponibles(e.target.checked)} />

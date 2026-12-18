@@ -19,7 +19,9 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>BIM · Talleres</h1>
+        <h1>
+          <img src="/logo-bim.png" alt="BIM" /> <span>Talleres</span>
+        </h1>
         <nav>
           <Link to="/">Talleres</Link>
           {token ? (

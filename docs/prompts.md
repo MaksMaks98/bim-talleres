@@ -149,3 +149,19 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 **Antes de aprobarlo,** Claude me advirtió que quienes se inscriben no tienen cuenta, así que solo se puede saber lo hecho desde ese navegador: desde otro dispositivo el botón no aparece. Aprobé el plan sabiendo eso, incluido cambiar el punto de partida de tres tests que esperaban ver el botón sin haberse inscripto.
 
 **Resultado:** tests primero; criterio nuevo en HU-04.
+
+**Identidad visual y galería (18/12/2026).** Pasé el logo y las fotos:
+
+> te paso el logo, la tipografia puedes usar una palo seco que se lea bien, alguna script para titulos, fina delicada acorde al logo. te paso tambien imagenes para que sumes una galeria o carrucel. Agrega animaciones leves de movimiento.
+
+**Revisión del plan:** como el repositorio y la página son públicos, pedí dejar afuera las fotos con nombres. También quedaron afuera las de personajes de terceros y las dudosas.
+
+**Resultado:** HU-08, colores del logo, Sacramento y Nunito Sans, 8 fotos livianas sin metadatos y animaciones que respetan "reducir movimiento".
+
+**Rediseño con solapas (18/12/2026).** Después de ver la primera versión pasé cuatro imágenes de referencia:
+
+> me gusta la idea de las solapas o pestañas similares a las que se ven en las agendas para generar la animacion entre las imagenes del carrusel. Adpta todo los tamaños para que sean acorde a la estetica. El logo quedó demasiado grande.
+
+**Revisión del plan:** pregunté qué librerías convenían y pedí repasar el material del curso. No recomienda ninguna y pide CSS plano, así que se hizo sin librerías.
+
+**Resultado:** galería con solapas (arriba en el celular), talleres como fichas con recuadro de fecha, encabezado y logo más chicos.

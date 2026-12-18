@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Formulario from './Formulario.jsx';
-import { formatearFecha } from '../utils/fecha.js';
+import { diaYMes, formatearFecha } from '../utils/fecha.js';
 
 const email = { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' };
 const nombre = { name: 'nombre', label: 'Nombre', autoComplete: 'name' };
@@ -14,11 +14,19 @@ export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
   const [abierto, setAbierto] = useState(null);
   const empezo = new Date(taller.fechaInicio) <= new Date();
   const puedeInscribirse = !empezo && taller.lugaresDisponibles > 0;
+  const { dia, mes } = diaYMes(taller.fechaInicio);
   const alternar = (cual) => setAbierto((actual) => (actual === cual ? null : cual));
 
   return (
     <li className="taller">
-      <h3>{taller.nombre}</h3>
+      <div className="ficha-titulo">
+        {/* Repite la fecha completa de abajo, por eso se oculta a lectores de pantalla. */}
+        <div className="recuadro-fecha" aria-hidden="true">
+          <span>{mes}</span>
+          <strong>{dia}</strong>
+        </div>
+        <h3>{taller.nombre}</h3>
+      </div>
       <p>{taller.descripcion}</p>
       <p className="fecha">{formatearFecha(taller.fechaInicio)}</p>
       <p>
