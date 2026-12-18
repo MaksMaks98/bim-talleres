@@ -1,0 +1,26 @@
+:root {
+  --fondo: #faf6f0;
+  --tarjeta: #ffffff;
+  --texto: #33261f;
+  --acento: #8a4b32;
+  --borde: #e2d5c6;
+  --error: #a3261b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: system-ui, sans-serif; line-height: 1.5; }
+header, main { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; border-bottom: 1px solid var(--borde); padding-bottom: 0.75rem; }
+a { color: var(--acento); }
+.talleres { list-style: none; padding: 0; }
+.taller { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+.taller h3 { margin-top: 0; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+button { font: inherit; padding: 0.5rem 1rem; border: 1px solid var(--acento); border-radius: 6px; background: var(--acento); color: #fff; cursor: pointer; }
+button.secundario { background: transparent; color: var(--acento); }
+button:disabled { opacity: 0.6; cursor: wait; }
+form { margin-top: 1rem; }
+.campo { display: flex; flex-direction: column; margin-bottom: 0.75rem; }
+.campo input, .campo textarea { font: inherit; padding: 0.5rem; border: 1px solid var(--borde); border-radius: 6px; }
+.filtro { display: inline-flex; gap: 0.5rem; margin-bottom: 1rem; }
+.error { color: var(--error); }
+.aviso { border-left: 4px solid var(--acento); background: var(--tarjeta); padding: 0.75rem; }
