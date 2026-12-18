@@ -139,3 +139,13 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 > tema credenciales, nada expuesto en git. Especial cuidado con eso
 
 **Qué pasó en el deploy:** las variables habían quedado en `Development` en lugar de `Production`, el backend no apuntaba a la carpeta `backend` y Atlas no permitía conexiones desde Vercel. Se diagnosticó con pruebas sobre las direcciones publicadas y con los logs de Vercel.
+
+## Cambios que pedí al revisar la app
+
+**Botón de baja (18/12/2026).** Lo detecté probando la app publicada:
+
+> correccion, que si el usuario en sesion no se inscribio a ningun curso aun, que no se muestre el boton de dar de baja
+
+**Antes de aprobarlo,** Claude me advirtió que quienes se inscriben no tienen cuenta, así que solo se puede saber lo hecho desde ese navegador: desde otro dispositivo el botón no aparece. Aprobé el plan sabiendo eso, incluido cambiar el punto de partida de tres tests que esperaban ver el botón sin haberse inscripto.
+
+**Resultado:** tests primero; criterio nuevo en HU-04.

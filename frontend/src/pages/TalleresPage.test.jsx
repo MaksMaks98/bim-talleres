@@ -16,6 +16,10 @@ const taller = {
 };
 const errorApi = (message, extra) => Object.assign(new Error(message), extra);
 
+// Cambio pedido en la revisión: la baja solo se ofrece si este navegador tiene la inscripción.
+const yaInscripto = () => localStorage.setItem('talleresInscriptos', JSON.stringify(['a1']));
+const botonBaja = () => screen.queryByRole('button', { name: /darme de baja/i });
+
 describe('pantalla de talleres', () => {
   it('muestra el indicador de carga y después los datos del taller (HU-02)', async () => {
     getTalleres.mockResolvedValue([taller]);
@@ -51,6 +55,7 @@ describe('pantalla de talleres', () => {
   });
 
   it('no ofrece inscripción en un taller completo, pero sí la baja', async () => {
+    yaInscripto();
     getTalleres.mockResolvedValue([{ ...taller, lugaresDisponibles: 0 }]);
     render(<TalleresPage />);
     await screen.findByText(/completo/i);
@@ -87,6 +92,7 @@ describe('pantalla de talleres', () => {
   });
 
   it('da de baja con el email y confirma (HU-04)', async () => {
+    yaInscripto();
     getTalleres.mockResolvedValue([taller]);
     darBaja.mockResolvedValue({});
     render(<TalleresPage />);
@@ -98,6 +104,7 @@ describe('pantalla de talleres', () => {
   });
 
   it('muestra por qué no se pudo dar de baja', async () => {
+    yaInscripto();
     getTalleres.mockResolvedValue([taller]);
     darBaja.mockRejectedValue(errorApi('Ese email no está inscripto en este taller.'));
     render(<TalleresPage />);
@@ -130,5 +137,39 @@ describe('pantalla de talleres', () => {
     await userEvent.click(screen.getByRole('button', { name: /confirmar inscripción/i }));
     expect(await screen.findByText(/no hay talleres con lugar/i)).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('El cupo ya se completó.');
+  });
+
+  it('no ofrece la baja si no te inscribiste (HU-04)', async () => {
+    getTalleres.mockResolvedValue([taller]);
+    render(<TalleresPage />);
+    await screen.findByRole('button', { name: /inscribirme/i });
+    expect(botonBaja()).not.toBeInTheDocument();
+  });
+
+  it('ofrece la baja después de inscribirte, sin guardar tus datos, y la quita al darte de baja', async () => {
+    getTalleres.mockResolvedValue([taller]);
+    inscribir.mockResolvedValue({});
+    darBaja.mockResolvedValue({});
+    render(<TalleresPage />);
+    await userEvent.click(await screen.findByRole('button', { name: /inscribirme/i }));
+    await userEvent.type(screen.getByLabelText('Nombre'), 'Ana');
+    await userEvent.type(screen.getByLabelText('Email'), 'ana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: /confirmar inscripción/i }));
+    await userEvent.click(await screen.findByRole('button', { name: /darme de baja/i }));
+    expect(JSON.stringify(localStorage)).not.toContain('ana@example.com');
+    await userEvent.type(screen.getByLabelText('Email'), 'ana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: /confirmar baja/i }));
+    expect(await screen.findByText(/diste de baja/i)).toBeInTheDocument();
+    expect(botonBaja()).not.toBeInTheDocument();
+  });
+
+  it('si ya estabas inscripto desde antes, al intentarlo aparece la baja', async () => {
+    getTalleres.mockResolvedValue([taller]);
+    inscribir.mockRejectedValue(errorApi('Ya tenés tu lugar.', { status: 409, code: 'YA_INSCRIPTA' }));
+    render(<TalleresPage />);
+    await userEvent.click(await screen.findByRole('button', { name: /inscribirme/i }));
+    await userEvent.click(screen.getByRole('button', { name: /confirmar inscripción/i }));
+    expect(await screen.findByText('Ya tenés tu lugar.')).toBeInTheDocument();
+    expect(botonBaja()).toBeInTheDocument();
   });
 });

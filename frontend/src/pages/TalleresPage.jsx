@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import TallerCard from '../components/TallerCard.jsx';
 import { useTalleres } from '../hooks/useTalleres.js';
+import { useMisInscripciones } from '../hooks/useMisInscripciones.js';
 import { darBaja, inscribir } from '../services/api.js';
 
 // Rechazos que indican que la lista que se está viendo quedó vieja.
@@ -11,6 +12,7 @@ export default function TalleresPage() {
   const [aviso, setAviso] = useState('');
   const [rechazo, setRechazo] = useState('');
   const rechazoRef = useRef(null);
+  const { estaInscripto, recordar, olvidar } = useMisInscripciones();
   const { cargando, talleres, error, actualizar, reintentar } = useTalleres(soloDisponibles);
 
   async function ejecutar(accion, mensaje) {
@@ -32,9 +34,20 @@ export default function TalleresPage() {
     if (rechazo) rechazoRef.current.focus();
   }, [rechazo]);
   const onInscribir = (taller, datos) =>
-    ejecutar(() => inscribir(taller.id, datos), `¡Listo! Te anotamos en ${taller.nombre}.`);
+    ejecutar(async () => {
+      try {
+        await inscribir(taller.id, datos);
+      } catch (err) {
+        if (err.code === 'YA_INSCRIPTA') recordar(taller.id);
+        throw err;
+      }
+      recordar(taller.id);
+    }, `¡Listo! Te anotamos en ${taller.nombre}.`);
   const onBaja = (taller, datos) =>
-    ejecutar(() => darBaja(taller.id, datos), `Te diste de baja de ${taller.nombre}. ¡Te esperamos otra vez!`);
+    ejecutar(async () => {
+      await darBaja(taller.id, datos);
+      olvidar(taller.id);
+    }, `Te diste de baja de ${taller.nombre}. ¡Te esperamos otra vez!`);
 
   return (
     <>
@@ -67,7 +80,13 @@ export default function TalleresPage() {
       )}
       <ul className="talleres">
         {talleres.map((taller) => (
-          <TallerCard key={taller.id} taller={taller} onInscribir={onInscribir} onBaja={onBaja} />
+          <TallerCard
+            key={taller.id}
+            taller={taller}
+            inscripto={estaInscripto(taller.id)}
+            onInscribir={onInscribir}
+            onBaja={onBaja}
+          />
         ))}
       </ul>
     </>

@@ -6,4 +6,5 @@ afterEach(() => {
   cleanup();
   vi.resetAllMocks();
   sessionStorage.clear();
+  localStorage.clear();
 });
