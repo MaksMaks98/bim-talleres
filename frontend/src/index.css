@@ -18,7 +18,7 @@ header, main { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
 main { padding-bottom: 3rem; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding-top: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--borde); }
 h1 { display: flex; align-items: flex-end; gap: 0.4rem; margin: 0; }
-h1 img { width: auto; height: 3.75rem; }
+h1 img { width: auto; height: 45px; margin-right: 10px; padding: 5px; border: #b3a7bf 1px solid; border-radius: 10%; }
 h1 span, h2 { font-family: var(--titulo); font-weight: 400; color: var(--acento); }
 h1 span { font-size: 1.6rem; line-height: 1.1; }
 h2 { font-size: 2.1rem; line-height: 1.2; margin: 1.5rem 0 0.5rem; }
