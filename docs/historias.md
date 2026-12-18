@@ -46,6 +46,7 @@ Los talleres son virtuales y sincrónicos: empiezan en una fecha y hora determin
 - [ ] El email se reconoce aunque cambien las mayúsculas.
 - [ ] Si la persona no estaba inscripta, responde 404 `NO_INSCRIPTA` y el cupo no cambia.
 - [ ] Si el taller no existe, responde 404 `TALLER_NO_ENCONTRADO`.
+- [ ] La app muestra "Darme de baja" solo en los talleres donde este navegador registró la inscripción. **Cambio que solicité el 18/12/2026 al revisar la app.**
 
 ## HU-05 Ver talleres con lugares disponibles
 **Como** visitante **quiero** ver los talleres con lugar **para** elegir dónde inscribirme.

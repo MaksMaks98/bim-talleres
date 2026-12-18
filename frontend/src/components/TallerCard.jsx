@@ -10,7 +10,7 @@ function lugares(cantidad) {
   return cantidad === 1 ? 'Queda 1 lugar' : `Quedan ${cantidad} lugares`;
 }
 
-export default function TallerCard({ taller, onInscribir, onBaja }) {
+export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
   const [abierto, setAbierto] = useState(null);
   const empezo = new Date(taller.fechaInicio) <= new Date();
   const puedeInscribirse = !empezo && taller.lugaresDisponibles > 0;
@@ -30,9 +30,11 @@ export default function TallerCard({ taller, onInscribir, onBaja }) {
             Inscribirme
           </button>
         )}
-        <button type="button" className="secundario" aria-expanded={abierto === 'baja'} onClick={() => alternar('baja')}>
-          Darme de baja
-        </button>
+        {inscripto && (
+          <button type="button" className="secundario" aria-expanded={abierto === 'baja'} onClick={() => alternar('baja')}>
+            Darme de baja
+          </button>
+        )}
       </div>
       {abierto === 'alta' && puedeInscribirse && (
         <Formulario
@@ -44,7 +46,7 @@ export default function TallerCard({ taller, onInscribir, onBaja }) {
           }}
         />
       )}
-      {abierto === 'baja' && (
+      {abierto === 'baja' && inscripto && (
         <Formulario
           campos={[email]}
           boton="Confirmar baja"
