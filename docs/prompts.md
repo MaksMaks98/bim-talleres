@@ -213,3 +213,11 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 > las fotos se pasan mientras el mouse esta encima de la card del taller, no solo sobre las fotos.
 
 **Resultado:** HU-11 y cambio en HU-09, con los tests en rojo antes del código.
+
+**Pie de página (18/12/2026).**
+
+> podemos agregar un footer con redes sociales para facilitar el contacto? agreguemos versionado info de copy y todo lo que suele incluir un footer
+
+Claude propuso el plan y me pidió los datos de la marca; lo aprobé con las redes, el email, la descripción y la versión 1.0.0.
+
+**Resultado:** HU-12, con los tests en rojo antes del componente.

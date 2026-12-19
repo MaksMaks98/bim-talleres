@@ -14,7 +14,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fondo) var(--grano); color: var(--texto); font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.55; }
-header, main { max-width: 75rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.5rem); }
+header, main, footer { max-width: 75rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.5rem); }
 main { padding-bottom: 3rem; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding-top: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--borde); }
 h1 { display: flex; align-items: flex-end; gap: 0.4rem; margin: 0; }
@@ -102,6 +102,20 @@ button.secundario.peligro { color: var(--error); border-color: var(--error); }
 .miniaturas { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; margin: 0.5rem 0; }
 .miniaturas li { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
 .miniaturas img { width: 7rem; height: 5.25rem; object-fit: cover; border-radius: 8px; }
+
+/* Pie de página. */
+footer { padding-bottom: 1.5rem; border-top: 1px solid var(--borde); color: var(--suave); font-size: 0.85rem; overflow-wrap: anywhere; }
+.pie-columnas { display: grid; gap: 1rem 2.5rem; padding-top: 1rem; }
+.pie-columnas ul { list-style: none; margin: 0; padding: 0; }
+.pie-columnas li a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0; }
+footer nav { display: block; }
+.pie-marca { margin: 0; font-family: var(--titulo); font-size: 2rem; color: var(--acento); }
+.pie-titulo { margin: 0.75rem 0 0.35rem; font-weight: 700; color: var(--texto); }
+.pie-legal { margin-top: 1rem; border-top: 1px solid var(--borde); }
+@media (min-width: 52rem) {
+  .pie-columnas { grid-template-columns: 2fr 1.2fr 1fr; }
+  .pie-legal { display: flex; justify-content: space-between; gap: 1rem; }
+}
 
 /* Movimiento leve, solo si la persona no pidió reducirlo. */
 @media (prefers-reduced-motion: no-preference) {
