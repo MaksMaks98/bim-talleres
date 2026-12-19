@@ -115,3 +115,13 @@ Historia que sumé el 18/12/2026.
 - [ ] Solo se puede eliminar un taller deshabilitado.
 - [ ] Antes de eliminar se pide una última confirmación, con la cantidad de personas inscriptas.
 - [ ] Al eliminarlo se borran sus fotos. Todo requiere sesión.
+
+## HU-12 Pie de página con contacto
+**Como** visitante **quiero** ver las redes y los datos de BIM **para** contactar a la marca.
+
+Historia que sumé el 18/12/2026.
+
+- [ ] En todas las pantallas hay un pie con la descripción de la marca, Instagram, Facebook y el email.
+- [ ] Muestra el año, la versión de la app y para qué se piden el nombre y el email.
+- [ ] Sin sesión ofrece el acceso de administración.
+- [ ] Se lee bien en el celular y en escritorio, sin dependencias nuevas.

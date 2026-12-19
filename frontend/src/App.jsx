@@ -4,6 +4,7 @@ import TalleresPage from './pages/TalleresPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import NuevoTallerPage from './pages/NuevoTallerPage.jsx';
 import EditarTallerPage from './pages/EditarTallerPage.jsx';
+import Pie from './components/Pie.jsx';
 
 export default function App() {
   const [token, setToken] = useState(() => sessionStorage.getItem('token'));
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <Pie conSesion={Boolean(token)} />
     </>
   );
 }
