@@ -29,6 +29,8 @@ Los talleres son virtuales y sincrónicos: empiezan en una fecha y hora determin
 - [ ] Se ordenan por fecha de inicio, del más próximo al más lejano.
 - [ ] Hay un indicador de carga, un mensaje si no hay talleres y un error legible si la API falla.
 - [ ] La respuesta pública no incluye nombres ni emails de personas inscriptas.
+- [ ] La página aprovecha el ancho: en escritorio los talleres se ven en hasta 3 columnas, en tablet en 2 y en celular en 1, y la galería se adapta. **Cambio que solicité el 18/12/2026 al revisar la app.**
+- [ ] Los controles de la galería son compactos. **Cambio que solicité el 18/12/2026.**
 
 ## HU-03 Inscribirme en un taller
 **Como** persona interesada **quiero** inscribirme **para** reservar mi lugar.
@@ -81,3 +83,35 @@ Historia que sumé el 18/12/2026, junto con la identidad visual (logo, colores y
 - [ ] Cada foto tiene una solapa con nombre, como los separadores de una agenda, que la abre. **Cambio que solicité el 18/12/2026 con imágenes de referencia.**
 - [ ] No se mueve sola si la persona pidió reducir el movimiento.
 - [ ] Ninguna foto muestra nombres de clientes.
+- [ ] La galería tiene seis fotos con las solapas Agendas, Madera, Impresiones, Diseño, Pintura y Personalización, cada una en una sola línea. **Cambio que solicité el 18/12/2026.**
+
+## HU-09 Ver fotos de cada taller
+**Como** visitante **quiero** ver fotos en cada taller **para** saber qué voy a hacer.
+
+Historia que sumé el 18/12/2026.
+
+- [ ] La administración carga de 1 a 3 fotos JPG o PNG, de hasta 20 MB cada una.
+- [ ] Con mouse, pasan cada 2 segundos solo mientras está sobre la tarjeta, con fundido encadenado. **Cambio que solicité el 18/12/2026.**
+- [ ] En pantallas táctiles, se pasan con dos flechas discretas sobre la imagen. **Cambio que solicité el 18/12/2026.**
+- [ ] No se mueven si la persona pidió reducir el movimiento.
+
+## HU-10 Editar un taller
+**Como** responsable de BIM **quiero** editar un taller **para** corregir o actualizar sus datos.
+
+Historia que sumé el 18/12/2026.
+
+- [ ] Con sesión, se editan nombre, descripción, cupo, fecha y hora, y fotos; sin sesión responde 401.
+- [ ] El cupo no puede quedar por debajo de las personas inscriptas.
+- [ ] Si la fecha cambia, la nueva es futura.
+- [ ] Editar no modifica las inscripciones.
+- [ ] Los talleres que ya estaban cargados reciben 3 fotos por defecto que se pueden cambiar.
+
+## HU-11 Deshabilitar y eliminar un taller
+**Como** responsable de BIM **quiero** deshabilitar y eliminar talleres **para** mostrar solo lo que está vigente.
+
+Historia que sumé el 18/12/2026.
+
+- [ ] Un taller deshabilitado no lo ven las visitas ni admite inscripciones; la administración lo sigue viendo y puede habilitarlo.
+- [ ] Solo se puede eliminar un taller deshabilitado.
+- [ ] Antes de eliminar se pide una última confirmación, con la cantidad de personas inscriptas.
+- [ ] Al eliminarlo se borran sus fotos. Todo requiere sesión.

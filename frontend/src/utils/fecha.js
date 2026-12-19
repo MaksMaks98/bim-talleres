@@ -21,3 +21,6 @@ export function diaYMes(iso) {
   const valor = (tipo) => partes.find((parte) => parte.type === tipo).value;
   return { dia: valor('day'), mes: valor('month').replace('.', '') };
 }
+
+// El camino inverso, para completar el campo al editar.
+export const aLocalArgentina = (iso) => new Date(new Date(iso).getTime() - 3 * 3600000).toISOString().slice(0, 16);

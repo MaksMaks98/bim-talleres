@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { getTalleres, inscribir, crearTaller } from './api.js';
+import { getTalleres, inscribir, crearTaller, editarTaller } from './api.js';
 
 const responder = (status, body) =>
   Promise.resolve({ ok: status < 400, status, json: () => Promise.resolve(body) });
@@ -37,6 +37,15 @@ describe('servicio de la API', () => {
     fetch.mockImplementation(() => responder(201, { data: {} }));
     await crearTaller({ nombre: 'x' }, 'tok');
     expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer tok');
+  });
+
+  it('edita un taller con PUT y el token', async () => {
+    fetch.mockImplementation(() => responder(200, { data: {} }));
+    await editarTaller('a1', { nombre: 'x' }, 'tok');
+    const [url, opciones] = fetch.mock.calls[0];
+    expect(url).toBe('http://api.test/api/talleres/a1');
+    expect(opciones.method).toBe('PUT');
+    expect(opciones.headers.Authorization).toBe('Bearer tok');
   });
 
   it('convierte los errores de la API conservando código, mensaje y campos', async () => {

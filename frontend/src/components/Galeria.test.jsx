@@ -20,17 +20,17 @@ describe('galería de trabajos (HU-08)', () => {
     apretar(/anterior/i);
     expect(foto()).toBe(primera);
     apretar(/anterior/i);
-    expect(screen.getByText('8 de 8')).toBeInTheDocument();
+    expect(screen.getByText('6 de 6')).toBeInTheDocument();
   });
 
   it('pasa sola las fotos hasta que la pausás', () => {
     vi.useFakeTimers();
     render(<Galeria />);
     pasar(5000);
-    expect(screen.getByText('2 de 8')).toBeInTheDocument();
+    expect(screen.getByText('2 de 6')).toBeInTheDocument();
     apretar(/pausar/i);
     pasar(20000);
-    expect(screen.getByText('2 de 8')).toBeInTheDocument();
+    expect(screen.getByText('2 de 6')).toBeInTheDocument();
   });
 
   it('no se mueve sola si la persona pidió reducir el movimiento', () => {
@@ -38,17 +38,17 @@ describe('galería de trabajos (HU-08)', () => {
     vi.useFakeTimers();
     render(<Galeria />);
     pasar(20000);
-    expect(screen.getByText('1 de 8')).toBeInTheDocument();
+    expect(screen.getByText('1 de 6')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /reproducir/i })).toBeInTheDocument();
   });
 
   it('abre la hoja de la solapa que elegís y deja de pasar sola', () => {
     vi.useFakeTimers();
     render(<Galeria />);
-    apretar('Jardín');
+    apretar('Personalización');
     pasar(20000);
-    expect(screen.getByText('8 de 8')).toBeInTheDocument();
+    expect(screen.getByText('6 de 6')).toBeInTheDocument();
     expect(foto()).toMatch(/gatos/i);
-    expect(screen.getByRole('button', { name: 'Jardín' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Personalización' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

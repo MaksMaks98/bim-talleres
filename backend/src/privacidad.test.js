@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import request from 'supertest';
 import app from './app.js';
 import Taller from './models/Taller.js';
+import { JPG } from '../test/fotos.js';
 import { authHeader } from '../test/auth.js';
 import { conectarBaseDeTest, limpiarBaseDeTest, desconectarBaseDeTest } from '../test/db.js';
 
@@ -69,7 +70,7 @@ describe('Privacidad: ninguna respuesta pública incluye nombres ni emails de in
     const res = await request(app)
       .post('/api/talleres')
       .set(authHeader())
-      .send({ nombre: 'Nuevo', descripcion: 'Desc', cupo: 3, fechaInicio: '2999-02-01T15:00:00.000Z' });
+      .send({ nombre: 'Nuevo', descripcion: 'Desc', cupo: 3, fechaInicio: '2999-02-01T15:00:00.000Z', fotos: [JPG] });
     expect(res.status).toBe(201);
     sinSecretos(res);
   });

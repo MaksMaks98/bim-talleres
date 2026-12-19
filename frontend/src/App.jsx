@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes } from 'react-router';
 import TalleresPage from './pages/TalleresPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import NuevoTallerPage from './pages/NuevoTallerPage.jsx';
+import EditarTallerPage from './pages/EditarTallerPage.jsx';
 
 export default function App() {
   const [token, setToken] = useState(() => sessionStorage.getItem('token'));
@@ -38,7 +39,7 @@ export default function App() {
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<TalleresPage />} />
+          <Route path="/" element={<TalleresPage token={token} onSesionVencida={salir} />} />
           <Route
             path="/ingresar"
             element={token ? <Navigate to="/nuevo" replace /> : <LoginPage onIngresar={ingresar} />}
@@ -47,6 +48,12 @@ export default function App() {
             path="/nuevo"
             element={
               token ? <NuevoTallerPage token={token} onSesionVencida={salir} /> : <Navigate to="/ingresar" replace />
+            }
+          />
+          <Route
+            path="/talleres/:id/editar"
+            element={
+              token ? <EditarTallerPage token={token} onSesionVencida={salir} /> : <Navigate to="/ingresar" replace />
             }
           />
           <Route path="*" element={<Navigate to="/" replace />} />

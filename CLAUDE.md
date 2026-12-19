@@ -18,10 +18,10 @@ MongoDB + Express + React (Vite) + Node.js. JavaScript con ESM, sin TypeScript. 
 - Nunca hagas push a `main` ni force push. Pedime permiso antes de cada commit.
 
 ## Reglas de negocio
-- Taller: nombre, descripción, cupo, inscriptos (nombre y email), fechaInicio (fecha y hora).
+- Taller: nombre, descripción, cupo, inscriptos (nombre y email), fechaInicio (fecha y hora), fotos (de 1 a 3, JPG o PNG).
 - El email se guarda y se compara sin espacios en los extremos y en minúsculas.
-- Se puede inscribir solo si el taller no empezó, la persona no está inscripta y queda cupo.
-- "Disponible" = no empezó y tiene al menos un lugar.
+- Se puede inscribir solo si el taller está habilitado, no empezó, la persona no está inscripta y queda cupo.
+- "Disponible" = habilitado, no empezó y tiene al menos un lugar.
 - Los emails de las personas inscriptas nunca aparecen en respuestas públicas.
 
 ## Convenciones

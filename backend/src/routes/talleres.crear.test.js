@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import app from '../app.js';
 import Taller from '../models/Taller.js';
 import { authHeader } from '../../test/auth.js';
+import { JPG } from '../../test/fotos.js';
 import { conectarBaseDeTest, limpiarBaseDeTest, desconectarBaseDeTest } from '../../test/db.js';
 
 const AHORA = new Date('2030-06-01T12:00:00.000Z');
@@ -14,6 +15,7 @@ const valido = () => ({
   descripcion: 'Aprendé a coser un cuaderno a mano.',
   cupo: 8,
   fechaInicio: FUTURA,
+  fotos: [JPG],
 });
 
 const crear = (cuerpo, headers = authHeader()) =>

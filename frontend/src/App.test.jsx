@@ -61,7 +61,7 @@ describe('administración', () => {
     abrir('/nuevo');
     await completarTaller();
     expect(crearTaller).toHaveBeenCalledWith(
-      { nombre: 'Costura japonesa', descripcion: 'Decorativa.', cupo: 10, fechaInicio: '2099-01-23T20:00:00.000Z' },
+      { nombre: 'Costura japonesa', descripcion: 'Decorativa.', cupo: 10, fechaInicio: '2099-01-23T20:00:00.000Z', fotos: [] },
       'tok',
     );
     expect(await screen.findByRole('heading', { name: /talleres/i, level: 2 })).toBeInTheDocument();

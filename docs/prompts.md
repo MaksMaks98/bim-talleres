@@ -165,3 +165,51 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 **Revisión del plan:** pregunté qué librerías convenían y pedí repasar el material del curso. No recomienda ninguna y pide CSS plano, así que se hizo sin librerías.
 
 **Resultado:** galería con solapas (arriba en el celular), talleres como fichas con recuadro de fecha, encabezado y logo más chicos.
+
+**Diseño adaptable en escritorio (18/12/2026).** Lo detecté revisando la app publicada:
+
+> me gustaria que la pagina sea mar responsive, es decir que en el escritorio se muestre mas apaisada mientras que en celular ahora checkie y se ve correcto, pero en la version de escritorio es como que se ve todo muy colapsado, con margenes muy grandes a los costados. Me gustaria que el carrucel sea responsive y que los cursos puedan salir en cuadrilla de 3 columnas. Dime que modificarias y porque
+
+**Revisión del plan:** pedí primero qué se iba a modificar y por qué, y recién después aprobé aplicarlo en una rama aparte (`feature/improvements`), sin PR todavía.
+
+**Resultado:** ancho de hasta 1200 px, talleres en grilla, galería proporcional y solapas arriba en pantallas intermedias. El celular no se modificó.
+
+**Controles de la galería más chicos (18/12/2026).**
+
+> achicalos al 50% de lo actual
+
+**Antes de aplicarlo:** había pedido un 30% del tamaño; Claude me advirtió que así el texto no se leía y elegí el 50%.
+
+**Resultado:** los botones Anterior, Siguiente, Pausar y el contador quedaron a la mitad. Después ajusté yo en el celular la letra (12 px) y la separación para que se lean mejor.
+
+**Nombres de las solapas (18/12/2026).**
+
+> en las solapas, pon AGENDAS, CUADERNOS DE MADERA, IMPRESIONES, DISEÑO PERSONALIZADO, MDF CALADO, sacar la solapa que dice "MOSAICO" y tambien su foto, lo mismo con la que dice FLORES, la ultima solapa que dice jardin cambiar por CUADERNOS PERSONALIZADOS
+
+**Revisión del plan:** Claude propuso qué nombre iba con cada foto y avisó que los largos no entraban en las solapas. Lo aprobé con nombres cortos:
+
+> sí, aplicá el cambio pero usa una sola linea: AGENDAS, MADERA, IMPRESIONES, DISEÑO, PINTURA, PERSONALIZACIÓN
+
+**Resultado:** galería de 6 fotos con esos nombres, tests actualizados primero porque cambió el pedido.
+
+**Fotos por taller y edición (18/12/2026).**
+
+> quiero agregar una mini carrusel automatico que pase tres fotos por taller. No deben tener controles, solo que se pasen en bucle una despues de otra. [...] debes agregar la opcion de cargar hasta 3 archivos imagen jpg o png en la parte de carga para el admin. pueden ser 1 minimo y 3 como maximo. haz el plan
+
+**Ajustes que pedí sobre el plan:**
+
+> modifica el tamaño maximo por archivo a 20mb, tiempo de cambio cada 2 segundos, utiliza animacion de fundido encandenado no deslizamoiento.
+
+> para los cursos ya cargados, se pide por un lado cargar las tres imagenes para respetar el esquema y aparte diseñar un plan que incluya dentro de talleres la posibilidad de edicion para el admin, de todos los elementos que componen un taller incluido cambiar las fotos por defecto
+
+**Resultado:** HU-09 y HU-10, con tests. Las fotos se guardan en MongoDB, sin dependencias nuevas.
+
+**Deshabilitar, eliminar y fotos al pasar el mouse (18/12/2026).**
+
+> agrtegar la posibilidad de deshabilitar un curso. Tambien eliminarlo, solo si antes esta desahabilitado y que pida una ultima confirmacion. Las fotos del minicarrusel no deben cambiar gada dos segundos automaticamente, sino solo mientras el mouse esta sobre el minicarrusel, el telefono que se activen unos iconos discretos a cada lado sobre la imagen para pasar las imagenes o que pasen mientras estan en pantalla
+
+**Ajuste sobre el plan:**
+
+> las fotos se pasan mientras el mouse esta encima de la card del taller, no solo sobre las fotos.
+
+**Resultado:** HU-11 y cambio en HU-09, con los tests en rojo antes del código.

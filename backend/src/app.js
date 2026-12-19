@@ -14,7 +14,11 @@ app.use(
     origin: (origin, callback) => callback(null, Boolean(origin) && origin === getConfig().corsOrigin),
   }),
 );
-app.use(express.json());
+// Crear y editar un taller reciben fotos: esas dos rutas leen su cuerpo en su propio router.
+const json = express.json();
+const llevaFotos = ({ method, path }) =>
+  (method === 'POST' && /^\/api\/talleres\/?$/.test(path)) || (method === 'PUT' && /^\/api\/talleres\/[^/]+\/?$/.test(path));
+app.use((req, res, next) => (llevaFotos(req) ? next() : json(req, res, next)));
 
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);

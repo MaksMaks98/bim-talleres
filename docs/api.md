@@ -16,10 +16,11 @@ Base: `/api`. Cuerpos y respuestas en JSON. Las fechas van en ISO 8601, en UTC.
   "descripcion": "…",
   "cupo": 8,
   "fechaInicio": "2030-06-10T18:00:00.000Z",
-  "lugaresDisponibles": 5
+  "lugaresDisponibles": 5,
+  "fotos": ["/api/talleres/…/fotos/…"]
 }
 ```
-Nunca incluye `inscriptos`. `lugaresDisponibles` es el cupo menos las personas inscriptas.
+Nunca incluye `inscriptos`. `fotos` se omite si el taller no tiene. `habilitado: false` aparece solo en los deshabilitados. `lugaresDisponibles` es el cupo menos las personas inscriptas.
 
 ## Endpoints
 
@@ -33,23 +34,50 @@ Nunca incluye `inscriptos`. `lugaresDisponibles` es el cupo menos las personas i
 - 401 `CREDENCIALES_INVALIDAS`: email o contraseña incorrectos, con el mismo mensaje en ambos casos.
 
 ### `POST /api/talleres` · con sesión
-- Cuerpo: `{ nombre, descripcion, cupo, fechaInicio }`. El cupo es un entero mayor o igual a 1 y la fecha es futura.
+- Cuerpo: `{ nombre, descripcion, cupo, fechaInicio, fotos }`. El cupo es un entero mayor o igual a 1 y la fecha es futura.
+- `fotos`: de 1 a 3 imágenes como `data:image/jpeg;base64,…` o `data:image/png;base64,…`, de hasta 1 MB cada una. La app las achica antes de enviarlas.
 - 201: el taller creado.
-- 400 `DATOS_INVALIDOS`: `fields` puede traer `nombre`, `descripcion`, `cupo` y `fechaInicio`.
+- 400 `DATOS_INVALIDOS`: `fields` puede traer `nombre`, `descripcion`, `cupo`, `fechaInicio` y `fotos`.
 - 401 `NO_AUTORIZADO`.
+- 413 `DATOS_INVALIDOS`: el envío pesa más de 4,5 MB.
+
+### `PUT /api/talleres/:id` · con sesión
+- Cuerpo: igual que al crear. En `fotos`, para conservar una se manda su dirección actual.
+- La fecha tiene que ser futura solo si cambia. No modifica las inscripciones.
+- 200: el taller actualizado.
+- 400 `ID_INVALIDO` o `DATOS_INVALIDOS`.
+- 401 `NO_AUTORIZADO`.
+- 404 `TALLER_NO_ENCONTRADO`.
+- 409 `CUPO_INSUFICIENTE`: hay más personas inscriptas que el cupo nuevo.
+
+### `GET /api/talleres/:id/fotos/:fotoId`
+- 200: la imagen (`image/jpeg` o `image/png`).
+- 404 `FOTO_NO_ENCONTRADA`.
 
 ### `GET /api/talleres`
-- 200: lista de talleres, del que empieza antes al que empieza después. Incluye los completos y los que ya empezaron.
+- 200: lista de talleres habilitados, del que empieza antes al que empieza después. Incluye los completos y los que ya empezaron.
+
+### `GET /api/talleres/todos` · con sesión
+- 200: la misma lista, sumando los deshabilitados.
+
+### `PATCH /api/talleres/:id/estado` · con sesión
+- Cuerpo: `{ habilitado }` (verdadero o falso).
+- 200: el taller. 400, 401 o 404 `TALLER_NO_ENCONTRADO`.
+
+### `DELETE /api/talleres/:id` · con sesión
+- 200: `{ "data": { "id": "…" } }`. Borra el taller y sus fotos.
+- 401 `NO_AUTORIZADO`. 404 `TALLER_NO_ENCONTRADO`.
+- 409 `TALLER_HABILITADO`: primero hay que deshabilitarlo.
 
 ### `GET /api/talleres/disponibles`
-- 200: lista de talleres que no empezaron y tienen al menos un lugar, con el mismo orden.
+- 200: lista de talleres habilitados que no empezaron y tienen al menos un lugar, con el mismo orden.
 
 ### `POST /api/talleres/:id/inscripciones`
 - Cuerpo: `{ nombre, email }`.
 - 201: el taller, con un lugar menos.
 - 400 `ID_INVALIDO` o `DATOS_INVALIDOS`: `fields` puede traer `nombre` y `email`.
 - 404 `TALLER_NO_ENCONTRADO`.
-- 409, en este orden de prioridad: `TALLER_INICIADO`, `YA_INSCRIPTA`, `CUPO_COMPLETO`.
+- 409, en este orden de prioridad: `TALLER_DESHABILITADO`, `TALLER_INICIADO`, `YA_INSCRIPTA`, `CUPO_COMPLETO`.
 
 ### `POST /api/talleres/:id/bajas`
 - Cuerpo: `{ email }`. Se permite en cualquier momento, también si el taller ya empezó.

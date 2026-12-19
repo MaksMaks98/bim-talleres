@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import Formulario from './Formulario.jsx';
+import MiniCarrusel from './MiniCarrusel.jsx';
 import { diaYMes, formatearFecha } from '../utils/fecha.js';
 
 const email = { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' };
@@ -10,15 +12,24 @@ function lugares(cantidad) {
   return cantidad === 1 ? 'Queda 1 lugar' : `Quedan ${cantidad} lugares`;
 }
 
-export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
+export default function TallerCard({ taller, inscripto, admin, onInscribir, onBaja }) {
   const [abierto, setAbierto] = useState(null);
+  const [encima, setEncima] = useState(false);
+  const [confirmando, setConfirmando] = useState(false);
+  const deshabilitado = taller.habilitado === false;
+  const inscriptas = taller.cupo - taller.lugaresDisponibles;
   const empezo = new Date(taller.fechaInicio) <= new Date();
-  const puedeInscribirse = !empezo && taller.lugaresDisponibles > 0;
+  // La inscripción es para las visitas: la administración no se anota.
+  const puedeInscribirse = !admin && !deshabilitado && !empezo && taller.lugaresDisponibles > 0;
   const { dia, mes } = diaYMes(taller.fechaInicio);
   const alternar = (cual) => setAbierto((actual) => (actual === cual ? null : cual));
 
   return (
-    <li className="taller">
+    <li
+      className={deshabilitado ? 'taller deshabilitado' : 'taller'}
+      onMouseEnter={() => setEncima(true)}
+      onMouseLeave={() => setEncima(false)}
+    >
       <div className="ficha-titulo">
         {/* Repite la fecha completa de abajo, por eso se oculta a lectores de pantalla. */}
         <div className="recuadro-fecha" aria-hidden="true">
@@ -27,6 +38,8 @@ export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
         </div>
         <h3>{taller.nombre}</h3>
       </div>
+      {taller.fotos?.length > 0 && <MiniCarrusel fotos={taller.fotos} nombre={taller.nombre} activo={encima} />}
+      {deshabilitado && <p className="estado">Deshabilitado</p>}
       <p>{taller.descripcion}</p>
       <p className="fecha">{formatearFecha(taller.fechaInicio)}</p>
       <p>
@@ -38,12 +51,42 @@ export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
             Inscribirme
           </button>
         )}
-        {inscripto && (
+        {!admin && inscripto && (
           <button type="button" className="secundario" aria-expanded={abierto === 'baja'} onClick={() => alternar('baja')}>
             Darme de baja
           </button>
         )}
       </div>
+      {admin && (
+        <div className="acciones administracion">
+          <Link to={`/talleres/${taller.id}/editar`}>Editar</Link>
+          <button type="button" className="secundario" onClick={() => { setConfirmando(false); admin.onEstado(taller, deshabilitado); }}>
+            {deshabilitado ? 'Habilitar' : 'Deshabilitar'}
+          </button>
+          {deshabilitado && !confirmando && (
+            <button type="button" className="secundario peligro" onClick={() => setConfirmando(true)}>
+              Eliminar
+            </button>
+          )}
+        </div>
+      )}
+      {admin && deshabilitado && confirmando && (
+        <div className="confirmacion">
+          <p>
+            Vas a eliminar {taller.nombre} y sus fotos
+            {inscriptas > 0 && `, junto con ${inscriptas === 1 ? '1 persona inscripta' : `${inscriptas} personas inscriptas`}`}. No se puede
+            deshacer.
+          </p>
+          <div className="acciones">
+            <button type="button" className="secundario peligro" onClick={() => admin.onEliminar(taller)}>
+              Sí, eliminar definitivamente
+            </button>
+            <button type="button" className="secundario" onClick={() => setConfirmando(false)}>
+              Cancelar
+            </button>
+          </div>
+        </div>
+      )}
       {abierto === 'alta' && puedeInscribirse && (
         <Formulario
           campos={[nombre, email]}
@@ -54,7 +97,7 @@ export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
           }}
         />
       )}
-      {abierto === 'baja' && inscripto && (
+      {abierto === 'baja' && !admin && inscripto && (
         <Formulario
           campos={[email]}
           boton="Confirmar baja"
