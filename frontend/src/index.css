@@ -42,15 +42,15 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .hoja.activa { flex: 1 1 0; }
 .hoja img { width: 100%; height: 100%; min-width: 0; object-fit: cover; cursor: pointer; filter: saturate(0.35) brightness(0.75); }
 .hoja.activa img { filter: none; cursor: default; }
-.solapa, .solapa:hover:not(:disabled) { position: absolute; z-index: 2; right: -1.35rem; top: calc(0.5rem + var(--i) * (100% - 6.6rem) / 7); width: 1.4rem; height: 5.6rem; min-height: 0; padding: 0; writing-mode: vertical-rl; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--papel) var(--grano); color: var(--tinta); border: 0; border-radius: 0 10px 10px 0; box-shadow: 3px 0 5px rgb(0 0 0 / 0.35); }
+.solapa, .solapa:hover:not(:disabled) { position: absolute; z-index: 2; right: -1.35rem; top: calc(0.5rem + var(--i) * (100% - 10rem) / 5); width: 1.4rem; height: 9rem; min-height: 0; padding: 0; white-space: nowrap; writing-mode: vertical-rl; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--papel) var(--grano); color: var(--tinta); border: 0; border-radius: 0 10px 10px 0; box-shadow: 3px 0 5px rgb(0 0 0 / 0.35); }
 .controles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem; margin-top: 0.6rem; color: var(--suave); font-size: 0.475rem; }
 .controles button { min-height: 1.2rem; padding: 0.2rem 0.5rem; font-size: 0.475rem; }
 
 /* En el celular las solapas van arriba, como en una carpeta. */
 @media (max-width: 52rem) {
-  .archivo { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2px; height: auto; padding-right: 0; }
+  .archivo { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2px; height: auto; padding-right: 0; }
   .hoja { display: contents; }
-  .solapa, .solapa:hover:not(:disabled) { position: static; width: auto; height: 2.3rem; writing-mode: horizontal-tb; letter-spacing: 0.04em; border-radius: 12px 12px 0 0; box-shadow: none; }
+  .solapa, .solapa:hover:not(:disabled) { position: static; width: auto; height: 2.3rem; writing-mode: horizontal-tb; font-size: clamp(0.55rem, 2.6vw, 0.68rem); letter-spacing: 0; border-radius: 12px 12px 0 0; box-shadow: none; }
   .solapa[aria-pressed='true'] { box-shadow: inset 0 -4px 0 var(--tinta); }
   .controles { gap: 0.45rem; }
   .controles button { padding: 0.2rem 0.325rem; font-size: 12px; }
@@ -58,9 +58,9 @@ button:disabled { opacity: 0.6; cursor: wait; }
   .hoja.activa img { display: block; order: 1; grid-column: 1 / -1; height: clamp(16rem, 55vw, 26rem); border: 0.5rem solid var(--papel); border-radius: 0 0 10px 10px; }
 }
 
-/* En tablet las ocho solapas entran en una sola fila. */
+/* En tablet las seis solapas entran en una sola fila. */
 @media (min-width: 38rem) and (max-width: 52rem) {
-  .archivo { grid-template-columns: repeat(8, 1fr); }
+  .archivo { grid-template-columns: repeat(6, auto); }
   .solapa, .solapa:hover:not(:disabled) { font-size: 0.62rem; letter-spacing: 0; }
 }
 

@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 
 const FOTOS = [
-  { archivo: 'tarot', solapa: 'Tarot', alt: 'Dos agendas rosas, una con la carta del tarot El Loco' },
+  { archivo: 'tarot', solapa: 'Agendas', alt: 'Dos agendas rosas, una con la carta del tarot El Loco' },
   { archivo: 'sol-luna', solapa: 'Madera', alt: 'Cuaderno de madera con sol, fases de la luna y estrellas grabadas' },
-  { archivo: 'girasol', solapa: 'Girasol', alt: 'Cuaderno con tapa de una mariposa sobre un girasol' },
-  { archivo: 'mandala', solapa: 'Mandala', alt: 'Agenda oscura con mandalas de colores' },
-  { archivo: 'mariposa', solapa: 'Mariposa', alt: 'Dos tapas azules que juntas forman una mariposa' },
-  { archivo: 'mosaico', solapa: 'Mosaico', alt: 'Cuaderno con tapa de mosaico en tonos verdes y azules' },
-  { archivo: 'flores', solapa: 'Flores', alt: 'Separador de abril en una agenda con flores de colores' },
-  { archivo: 'jardin', solapa: 'Jardín', alt: 'Cuaderno con una torre y gatos en un jardín' },
+  { archivo: 'girasol', solapa: 'Impresiones', alt: 'Cuaderno con tapa de una mariposa sobre un girasol' },
+  { archivo: 'mandala', solapa: 'Diseño', alt: 'Agenda oscura con mandalas de colores' },
+  { archivo: 'mariposa', solapa: 'Pintura', alt: 'Dos tapas azules que juntas forman una mariposa' },
+  { archivo: 'jardin', solapa: 'Personalización', alt: 'Cuaderno con una torre y gatos en un jardín' },
 ];
 
 const prefiereQuietud = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;

@@ -181,3 +181,13 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 **Antes de aplicarlo:** había pedido un 30% del tamaño; Claude me advirtió que así el texto no se leía y elegí el 50%.
 
 **Resultado:** los botones Anterior, Siguiente, Pausar y el contador quedaron a la mitad. Después ajusté yo en el celular la letra (12 px) y la separación para que se lean mejor.
+
+**Nombres de las solapas (18/12/2026).**
+
+> en las solapas, pon AGENDAS, CUADERNOS DE MADERA, IMPRESIONES, DISEÑO PERSONALIZADO, MDF CALADO, sacar la solapa que dice "MOSAICO" y tambien su foto, lo mismo con la que dice FLORES, la ultima solapa que dice jardin cambiar por CUADERNOS PERSONALIZADOS
+
+**Revisión del plan:** Claude propuso qué nombre iba con cada foto y avisó que los largos no entraban en las solapas. Lo aprobé con nombres cortos:
+
+> sí, aplicá el cambio pero usa una sola linea: AGENDAS, MADERA, IMPRESIONES, DISEÑO, PINTURA, PERSONALIZACIÓN
+
+**Resultado:** galería de 6 fotos con esos nombres, tests actualizados primero porque cambió el pedido.

@@ -83,3 +83,4 @@ Historia que sumé el 18/12/2026, junto con la identidad visual (logo, colores y
 - [ ] Cada foto tiene una solapa con nombre, como los separadores de una agenda, que la abre. **Cambio que solicité el 18/12/2026 con imágenes de referencia.**
 - [ ] No se mueve sola si la persona pidió reducir el movimiento.
 - [ ] Ninguna foto muestra nombres de clientes.
+- [ ] La galería tiene seis fotos con las solapas Agendas, Madera, Impresiones, Diseño, Pintura y Personalización, cada una en una sola línea. **Cambio que solicité el 18/12/2026.**
