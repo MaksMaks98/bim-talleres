@@ -11,6 +11,7 @@ const inscriptoSchema = new mongoose.Schema(
 const tallerSchema = new mongoose.Schema({
   nombre: { type: String, required: true },
   descripcion: { type: String, required: true },
+  habilitado: { type: Boolean, default: true },
   cupo: { type: Number, required: true, min: 1 },
   fechaInicio: { type: Date, required: true },
   inscriptos: { type: [inscriptoSchema], default: [] },

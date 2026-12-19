@@ -14,6 +14,7 @@ export function presentarTaller(taller) {
     cupo: taller.cupo,
     fechaInicio: taller.fechaInicio.toISOString(),
     lugaresDisponibles: taller.cupo - taller.inscriptos.length,
+    ...(taller.habilitado === false && { habilitado: false }),
     ...(taller.fotos?.length && { fotos: taller.fotos.map((foto) => rutaDeFoto(taller._id, foto)) }),
   };
 }
@@ -55,13 +56,17 @@ function validarTaller(body, actual) {
   return { datos: { nombre: nombre.trim(), descripcion: descripcion.trim(), cupo, fechaInicio: fecha }, imagenes };
 }
 
-export async function listarTalleres() {
-  const talleres = await Taller.find().sort({ fechaInicio: 1, _id: 1 });
+// Los deshabilitados solo los ve la administración.
+const VISIBLES = { habilitado: { $ne: false } };
+
+export async function listarTalleres({ todos = false } = {}) {
+  const talleres = await Taller.find(todos ? {} : VISIBLES).sort({ fechaInicio: 1, _id: 1 });
   return talleres.map(presentarTaller);
 }
 
 export async function listarDisponibles() {
   const talleres = await Taller.find({
+    ...VISIBLES,
     fechaInicio: { $gt: new Date() },
     $expr: { $lt: [{ $size: '$inscriptos' }, '$cupo'] },
   }).sort({ fechaInicio: 1, _id: 1 });
@@ -108,4 +113,29 @@ export async function editarTaller(id, body) {
   }
   await borrarFotos(actual.fotos.filter((foto) => !fotos.some((f) => f.equals(foto))));
   return presentarTaller(taller);
+}
+
+export async function cambiarEstado(id, body) {
+  validarId(id);
+  const { habilitado } = body ?? {};
+  if (typeof habilitado !== 'boolean') {
+    throw new AppError(400, 'DATOS_INVALIDOS', 'Hay datos inválidos.', { habilitado: 'Indicá si el taller queda habilitado.' });
+  }
+  const taller = await Taller.findByIdAndUpdate(id, { $set: { habilitado } }, { returnDocument: 'after' });
+  if (!taller) throw new AppError(404, 'TALLER_NO_ENCONTRADO', 'El taller no existe.');
+  return presentarTaller(taller);
+}
+
+export async function eliminarTaller(id) {
+  validarId(id);
+  // La condición va en el mismo borrado: nunca se elimina uno habilitado.
+  const taller = await Taller.findOneAndDelete({ _id: id, habilitado: false });
+  if (!taller) {
+    if (await Taller.exists({ _id: id })) {
+      throw new AppError(409, 'TALLER_HABILITADO', 'Primero deshabilitá el taller para poder eliminarlo.');
+    }
+    throw new AppError(404, 'TALLER_NO_ENCONTRADO', 'El taller no existe.');
+  }
+  await borrarFotos(taller.fotos);
+  return { id };
 }

@@ -91,7 +91,8 @@ Historia que sumé el 18/12/2026, junto con la identidad visual (logo, colores y
 Historia que sumé el 18/12/2026.
 
 - [ ] La administración carga de 1 a 3 fotos JPG o PNG, de hasta 20 MB cada una.
-- [ ] En cada tarjeta pasan solas cada 2 segundos, en bucle, con fundido encadenado y sin controles.
+- [ ] Con mouse, pasan cada 2 segundos solo mientras está sobre la tarjeta, con fundido encadenado. **Cambio que solicité el 18/12/2026.**
+- [ ] En pantallas táctiles, se pasan con dos flechas discretas sobre la imagen. **Cambio que solicité el 18/12/2026.**
 - [ ] No se mueven si la persona pidió reducir el movimiento.
 
 ## HU-10 Editar un taller
@@ -104,3 +105,13 @@ Historia que sumé el 18/12/2026.
 - [ ] Si la fecha cambia, la nueva es futura.
 - [ ] Editar no modifica las inscripciones.
 - [ ] Los talleres que ya estaban cargados reciben 3 fotos por defecto que se pueden cambiar.
+
+## HU-11 Deshabilitar y eliminar un taller
+**Como** responsable de BIM **quiero** deshabilitar y eliminar talleres **para** mostrar solo lo que está vigente.
+
+Historia que sumé el 18/12/2026.
+
+- [ ] Un taller deshabilitado no lo ven las visitas ni admite inscripciones; la administración lo sigue viendo y puede habilitarlo.
+- [ ] Solo se puede eliminar un taller deshabilitado.
+- [ ] Antes de eliminar se pide una última confirmación, con la cantidad de personas inscriptas.
+- [ ] Al eliminarlo se borran sus fotos. Todo requiere sesión.

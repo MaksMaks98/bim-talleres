@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getTalleres } from '../services/api.js';
 
-export function useTalleres(soloDisponibles) {
+export function useTalleres(soloDisponibles, token, onSesionVencida) {
   const [estado, setEstado] = useState({ cargando: true, talleres: [], error: '' });
   const [version, setVersion] = useState(0);
   const [filtro, setFiltro] = useState(soloDisponibles);
@@ -14,14 +14,20 @@ export function useTalleres(soloDisponibles) {
 
   useEffect(() => {
     let vigente = true;
-    getTalleres(soloDisponibles).then(
+    const pedido = token ? getTalleres(soloDisponibles, token) : getTalleres(soloDisponibles);
+    pedido.then(
       (talleres) => vigente && setEstado({ cargando: false, talleres, error: '' }),
-      (err) => vigente && setEstado({ cargando: false, talleres: [], error: err.message }),
+      (err) => {
+        if (!vigente) return;
+        if (err.status === 401 && onSesionVencida) onSesionVencida();
+        else setEstado({ cargando: false, talleres: [], error: err.message });
+      },
     );
     return () => {
       vigente = false;
     };
-  }, [soloDisponibles, version]);
+    // onSesionVencida cambia en cada render y no debe volver a pedir la lista.
+  }, [soloDisponibles, token, version]);
 
   const actualizar = useCallback(() => setVersion((v) => v + 1), []);
   const reintentar = useCallback(() => {

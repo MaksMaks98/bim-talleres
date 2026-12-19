@@ -6,7 +6,7 @@ import { editarTaller } from '../services/api.js';
 export default function EditarTallerPage({ token, onSesionVencida }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { cargando, talleres, error, reintentar } = useTalleres(false);
+  const { cargando, talleres, error, reintentar } = useTalleres(false, token, onSesionVencida);
   const taller = talleres.find((t) => t.id === id);
 
   async function guardar(datos) {

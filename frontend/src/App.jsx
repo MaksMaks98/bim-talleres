@@ -39,7 +39,7 @@ export default function App() {
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<TalleresPage esAdmin={Boolean(token)} />} />
+          <Route path="/" element={<TalleresPage token={token} onSesionVencida={salir} />} />
           <Route
             path="/ingresar"
             element={token ? <Navigate to="/nuevo" replace /> : <LoginPage onIngresar={ingresar} />}

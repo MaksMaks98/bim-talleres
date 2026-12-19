@@ -20,7 +20,7 @@ Base: `/api`. Cuerpos y respuestas en JSON. Las fechas van en ISO 8601, en UTC.
   "fotos": ["/api/talleres/…/fotos/…"]
 }
 ```
-Nunca incluye `inscriptos`. `fotos` se omite si el taller no tiene. `lugaresDisponibles` es el cupo menos las personas inscriptas.
+Nunca incluye `inscriptos`. `fotos` se omite si el taller no tiene. `habilitado: false` aparece solo en los deshabilitados. `lugaresDisponibles` es el cupo menos las personas inscriptas.
 
 ## Endpoints
 
@@ -55,17 +55,29 @@ Nunca incluye `inscriptos`. `fotos` se omite si el taller no tiene. `lugaresDisp
 - 404 `FOTO_NO_ENCONTRADA`.
 
 ### `GET /api/talleres`
-- 200: lista de talleres, del que empieza antes al que empieza después. Incluye los completos y los que ya empezaron.
+- 200: lista de talleres habilitados, del que empieza antes al que empieza después. Incluye los completos y los que ya empezaron.
+
+### `GET /api/talleres/todos` · con sesión
+- 200: la misma lista, sumando los deshabilitados.
+
+### `PATCH /api/talleres/:id/estado` · con sesión
+- Cuerpo: `{ habilitado }` (verdadero o falso).
+- 200: el taller. 400, 401 o 404 `TALLER_NO_ENCONTRADO`.
+
+### `DELETE /api/talleres/:id` · con sesión
+- 200: `{ "data": { "id": "…" } }`. Borra el taller y sus fotos.
+- 401 `NO_AUTORIZADO`. 404 `TALLER_NO_ENCONTRADO`.
+- 409 `TALLER_HABILITADO`: primero hay que deshabilitarlo.
 
 ### `GET /api/talleres/disponibles`
-- 200: lista de talleres que no empezaron y tienen al menos un lugar, con el mismo orden.
+- 200: lista de talleres habilitados que no empezaron y tienen al menos un lugar, con el mismo orden.
 
 ### `POST /api/talleres/:id/inscripciones`
 - Cuerpo: `{ nombre, email }`.
 - 201: el taller, con un lugar menos.
 - 400 `ID_INVALIDO` o `DATOS_INVALIDOS`: `fields` puede traer `nombre` y `email`.
 - 404 `TALLER_NO_ENCONTRADO`.
-- 409, en este orden de prioridad: `TALLER_INICIADO`, `YA_INSCRIPTA`, `CUPO_COMPLETO`.
+- 409, en este orden de prioridad: `TALLER_DESHABILITADO`, `TALLER_INICIADO`, `YA_INSCRIPTA`, `CUPO_COMPLETO`.
 
 ### `POST /api/talleres/:id/bajas`
 - Cuerpo: `{ email }`. Se permite en cualquier momento, también si el taller ya empezó.

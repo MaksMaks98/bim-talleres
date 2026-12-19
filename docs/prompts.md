@@ -203,3 +203,13 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 > para los cursos ya cargados, se pide por un lado cargar las tres imagenes para respetar el esquema y aparte diseñar un plan que incluya dentro de talleres la posibilidad de edicion para el admin, de todos los elementos que componen un taller incluido cambiar las fotos por defecto
 
 **Resultado:** HU-09 y HU-10, con tests. Las fotos se guardan en MongoDB, sin dependencias nuevas.
+
+**Deshabilitar, eliminar y fotos al pasar el mouse (18/12/2026).**
+
+> agrtegar la posibilidad de deshabilitar un curso. Tambien eliminarlo, solo si antes esta desahabilitado y que pida una ultima confirmacion. Las fotos del minicarrusel no deben cambiar gada dos segundos automaticamente, sino solo mientras el mouse esta sobre el minicarrusel, el telefono que se activen unos iconos discretos a cada lado sobre la imagen para pasar las imagenes o que pasen mientras estan en pantalla
+
+**Ajuste sobre el plan:**
+
+> las fotos se pasan mientras el mouse esta encima de la card del taller, no solo sobre las fotos.
+
+**Resultado:** HU-11 y cambio en HU-09, con los tests en rojo antes del código.

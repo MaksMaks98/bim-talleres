@@ -3,18 +3,18 @@ import Galeria from '../components/Galeria.jsx';
 import TallerCard from '../components/TallerCard.jsx';
 import { useTalleres } from '../hooks/useTalleres.js';
 import { useMisInscripciones } from '../hooks/useMisInscripciones.js';
-import { darBaja, inscribir } from '../services/api.js';
+import { cambiarEstado, darBaja, eliminarTaller, inscribir } from '../services/api.js';
 
 // Rechazos que indican que la lista que se está viendo quedó vieja.
 const LISTA_VIEJA = ['CUPO_COMPLETO', 'TALLER_INICIADO', 'TALLER_NO_ENCONTRADO'];
 
-export default function TalleresPage({ esAdmin = false }) {
+export default function TalleresPage({ token, onSesionVencida }) {
   const [soloDisponibles, setSoloDisponibles] = useState(false);
   const [aviso, setAviso] = useState('');
   const [rechazo, setRechazo] = useState('');
   const rechazoRef = useRef(null);
   const { estaInscripto, recordar, olvidar } = useMisInscripciones();
-  const { cargando, talleres, error, actualizar, reintentar } = useTalleres(soloDisponibles);
+  const { cargando, talleres, error, actualizar, reintentar } = useTalleres(soloDisponibles, token, onSesionVencida);
 
   async function ejecutar(accion, mensaje) {
     setAviso('');
@@ -49,6 +49,27 @@ export default function TalleresPage({ esAdmin = false }) {
       await darBaja(taller.id, datos);
       olvidar(taller.id);
     }, `Te diste de baja de ${taller.nombre}. ¡Te esperamos otra vez!`);
+
+  async function administrar(accion, mensaje) {
+    setAviso('');
+    setRechazo('');
+    try {
+      await accion();
+      setAviso(mensaje);
+    } catch (err) {
+      if (err.status === 401) return onSesionVencida();
+      setRechazo(err.message);
+    }
+    actualizar();
+  }
+  const admin = token && {
+    onEstado: (taller, habilitado) =>
+      administrar(
+        () => cambiarEstado(taller.id, habilitado, token),
+        habilitado ? `${taller.nombre} está habilitado.` : `${taller.nombre} quedó deshabilitado.`,
+      ),
+    onEliminar: (taller) => administrar(() => eliminarTaller(taller.id, token), `Eliminaste ${taller.nombre}.`),
+  };
 
   return (
     <>
@@ -86,7 +107,7 @@ export default function TalleresPage({ esAdmin = false }) {
             key={taller.id}
             taller={taller}
             inscripto={estaInscripto(taller.id)}
-            editable={esAdmin}
+            admin={admin}
             onInscribir={onInscribir}
             onBaja={onBaja}
           />

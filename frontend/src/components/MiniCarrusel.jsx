@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
 import { urlFoto } from '../utils/urlFoto.js';
 
-const prefiereQuietud = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+const coincide = (consulta) => window.matchMedia?.(consulta).matches ?? false;
 
-export default function MiniCarrusel({ fotos, nombre }) {
-  const [paso, setPaso] = useState(0);
-  const actual = paso % fotos.length;
+// Con mouse pasan solas mientras está sobre la tarjeta (activo); en pantallas táctiles, con flechas.
+export default function MiniCarrusel({ fotos, nombre, activo = false }) {
+  const [actual, setActual] = useState(0);
+  const tactil = coincide('(hover: none)');
+  const mover = (paso) => setActual((i) => (i + paso + fotos.length) % fotos.length);
+  const posicion = actual % fotos.length;
+  const andando = activo && !tactil && fotos.length > 1 && !coincide('(prefers-reduced-motion: reduce)');
 
   useEffect(() => {
-    if (fotos.length < 2 || prefiereQuietud()) return undefined;
-    const reloj = setInterval(() => setPaso((p) => p + 1), 2000);
+    if (!andando) return undefined;
+    const reloj = setInterval(() => mover(1), 2000);
     return () => clearInterval(reloj);
-  }, [fotos.length]);
+  }, [andando, fotos.length]);
 
   return (
     <div className="mini-carrusel">
@@ -19,11 +23,21 @@ export default function MiniCarrusel({ fotos, nombre }) {
         <img
           key={foto}
           src={urlFoto(foto)}
-          alt={i === actual ? `Foto ${i + 1} de ${nombre}` : ''}
-          className={i === actual ? 'visible' : undefined}
+          alt={i === posicion ? `Foto ${i + 1} de ${nombre}` : ''}
+          className={i === posicion ? 'visible' : undefined}
           loading="lazy"
         />
       ))}
+      {tactil && fotos.length > 1 && (
+        <>
+          <button type="button" className="flecha anterior" aria-label="Foto anterior" onClick={() => mover(-1)}>
+            ‹
+          </button>
+          <button type="button" className="flecha siguiente" aria-label="Foto siguiente" onClick={() => mover(1)}>
+            ›
+          </button>
+        </>
+      )}
     </div>
   );
 }

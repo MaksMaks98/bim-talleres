@@ -31,6 +31,7 @@ export async function inscribir(id, body) {
   const taller = await Taller.findOneAndUpdate(
     {
       _id: id,
+      habilitado: { $ne: false },
       fechaInicio: { $gt: ahora },
       'inscriptos.email': { $ne: email },
       $expr: { $lt: [{ $size: '$inscriptos' }, '$cupo'] },
@@ -43,6 +44,9 @@ export async function inscribir(id, body) {
   // No se modificó nada: se busca el motivo, en orden.
   const existente = await Taller.findById(id).lean();
   if (!existente) throw new AppError(404, 'TALLER_NO_ENCONTRADO', 'El taller no existe.');
+  if (existente.habilitado === false) {
+    throw new AppError(409, 'TALLER_DESHABILITADO', 'Este taller no está disponible por ahora.');
+  }
   if (existente.fechaInicio <= ahora) throw new AppError(409, 'TALLER_INICIADO', 'El taller ya empezó.');
   if (existente.inscriptos.some((i) => i.email === email)) {
     throw new AppError(409, 'YA_INSCRIPTA', 'Ya estás inscripta en este taller.');
