@@ -8,7 +8,7 @@ import { darBaja, inscribir } from '../services/api.js';
 // Rechazos que indican que la lista que se está viendo quedó vieja.
 const LISTA_VIEJA = ['CUPO_COMPLETO', 'TALLER_INICIADO', 'TALLER_NO_ENCONTRADO'];
 
-export default function TalleresPage() {
+export default function TalleresPage({ esAdmin = false }) {
   const [soloDisponibles, setSoloDisponibles] = useState(false);
   const [aviso, setAviso] = useState('');
   const [rechazo, setRechazo] = useState('');
@@ -86,6 +86,7 @@ export default function TalleresPage() {
             key={taller.id}
             taller={taller}
             inscripto={estaInscripto(taller.id)}
+            editable={esAdmin}
             onInscribir={onInscribir}
             onBaja={onBaja}
           />

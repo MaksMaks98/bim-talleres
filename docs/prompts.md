@@ -191,3 +191,15 @@ No hubo un prompt largo: el trabajo se guio con `frontend/CLAUDE.md`, `docs/api.
 > sí, aplicá el cambio pero usa una sola linea: AGENDAS, MADERA, IMPRESIONES, DISEÑO, PINTURA, PERSONALIZACIÓN
 
 **Resultado:** galería de 6 fotos con esos nombres, tests actualizados primero porque cambió el pedido.
+
+**Fotos por taller y edición (18/12/2026).**
+
+> quiero agregar una mini carrusel automatico que pase tres fotos por taller. No deben tener controles, solo que se pasen en bucle una despues de otra. [...] debes agregar la opcion de cargar hasta 3 archivos imagen jpg o png en la parte de carga para el admin. pueden ser 1 minimo y 3 como maximo. haz el plan
+
+**Ajustes que pedí sobre el plan:**
+
+> modifica el tamaño maximo por archivo a 20mb, tiempo de cambio cada 2 segundos, utiliza animacion de fundido encandenado no deslizamoiento.
+
+> para los cursos ya cargados, se pide por un lado cargar las tres imagenes para respetar el esquema y aparte diseñar un plan que incluya dentro de talleres la posibilidad de edicion para el admin, de todos los elementos que componen un taller incluido cambiar las fotos por defecto
+
+**Resultado:** HU-09 y HU-10, con tests. Las fotos se guardan en MongoDB, sin dependencias nuevas.

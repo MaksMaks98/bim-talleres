@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import Formulario from './Formulario.jsx';
+import MiniCarrusel from './MiniCarrusel.jsx';
 import { diaYMes, formatearFecha } from '../utils/fecha.js';
 
 const email = { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' };
@@ -10,7 +12,7 @@ function lugares(cantidad) {
   return cantidad === 1 ? 'Queda 1 lugar' : `Quedan ${cantidad} lugares`;
 }
 
-export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
+export default function TallerCard({ taller, inscripto, editable, onInscribir, onBaja }) {
   const [abierto, setAbierto] = useState(null);
   const empezo = new Date(taller.fechaInicio) <= new Date();
   const puedeInscribirse = !empezo && taller.lugaresDisponibles > 0;
@@ -27,12 +29,14 @@ export default function TallerCard({ taller, inscripto, onInscribir, onBaja }) {
         </div>
         <h3>{taller.nombre}</h3>
       </div>
+      {taller.fotos?.length > 0 && <MiniCarrusel fotos={taller.fotos} nombre={taller.nombre} />}
       <p>{taller.descripcion}</p>
       <p className="fecha">{formatearFecha(taller.fechaInicio)}</p>
       <p>
         Cupo: {taller.cupo} · {empezo ? 'Ya empezó' : lugares(taller.lugaresDisponibles)}
       </p>
       <div className="acciones">
+        {editable && <Link to={`/talleres/${taller.id}/editar`}>Editar</Link>}
         {puedeInscribirse && (
           <button type="button" aria-expanded={abierto === 'alta'} onClick={() => alternar('alta')}>
             Inscribirme

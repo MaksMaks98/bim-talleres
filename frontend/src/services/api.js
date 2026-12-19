@@ -8,7 +8,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request(path, { body, token } = {}) {
+async function request(path, { body, token, method = body ? 'POST' : 'GET' } = {}) {
   const headers = {};
   if (body) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -17,7 +17,7 @@ async function request(path, { body, token } = {}) {
   let payload;
   try {
     response = await fetch(`${baseUrl()}${path}`, {
-      method: body ? 'POST' : 'GET',
+      method,
       headers,
       body: body && JSON.stringify(body),
     });
@@ -38,3 +38,4 @@ export const inscribir = (id, datos) => request(`/talleres/${id}/inscripciones`,
 export const darBaja = (id, datos) => request(`/talleres/${id}/bajas`, { body: datos });
 export const login = (credenciales) => request('/auth/login', { body: credenciales });
 export const crearTaller = (datos, token) => request('/talleres', { body: datos, token });
+export const editarTaller = (id, datos, token) => request(`/talleres/${id}`, { method: 'PUT', body: datos, token });

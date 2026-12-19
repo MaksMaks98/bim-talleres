@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import app from '../app.js';
+import { JPG } from '../../test/fotos.js';
 import { conectarBaseDeTest, desconectarBaseDeTest } from '../../test/db.js';
 
 const EMAIL = 'admin@example.com';
@@ -63,7 +64,7 @@ describe('Sesión requerida para crear talleres (HU-06)', () => {
   beforeAll(conectarBaseDeTest);
   afterAll(desconectarBaseDeTest);
 
-  const cuerpo = { nombre: 'Taller', descripcion: 'Desc', cupo: 5, fechaInicio: '2999-01-01T15:00:00.000Z' };
+  const cuerpo = { nombre: 'Taller', descripcion: 'Desc', cupo: 5, fechaInicio: '2999-01-01T15:00:00.000Z', fotos: [JPG] };
 
   it('sin token responde 401 NO_AUTORIZADO', async () => {
     const res = await request(app).post('/api/talleres').send(cuerpo);

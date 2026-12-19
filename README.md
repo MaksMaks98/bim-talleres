@@ -60,6 +60,9 @@ npm test
 ```
 Usan una base MongoDB en memoria: nunca tocan la base de desarrollo ni la de producción. La primera vez descargan el binario de MongoDB 7.0.14, así que necesitan conexión y pueden tardar.
 
+### Fotos de los talleres ya cargados
+`npm run fotos-por-defecto` suma tres fotos a cada taller que no tiene ninguna, en la base indicada por `MONGODB_URI`. Se puede repetir sin duplicar.
+
 ### API
 - `GET /api/health`: estado de la API y de la base.
 - `POST /api/auth/login`: devuelve `{ data: { token } }`. El token vence a las 2 horas.

@@ -14,6 +14,7 @@ const tallerSchema = new mongoose.Schema({
   cupo: { type: Number, required: true, min: 1 },
   fechaInicio: { type: Date, required: true },
   inscriptos: { type: [inscriptoSchema], default: [] },
+  fotos: { type: [mongoose.Schema.Types.ObjectId], ref: 'Foto', default: [] },
 });
 
 export default mongoose.model('Taller', tallerSchema);

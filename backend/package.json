@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "vitest run",
-    "hash-password": "node scripts/hash-password.js"
+    "hash-password": "node scripts/hash-password.js",
+    "fotos-por-defecto": "node --env-file-if-exists=.env scripts/fotos-por-defecto.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

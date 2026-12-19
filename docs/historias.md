@@ -84,3 +84,23 @@ Historia que sumé el 18/12/2026, junto con la identidad visual (logo, colores y
 - [ ] No se mueve sola si la persona pidió reducir el movimiento.
 - [ ] Ninguna foto muestra nombres de clientes.
 - [ ] La galería tiene seis fotos con las solapas Agendas, Madera, Impresiones, Diseño, Pintura y Personalización, cada una en una sola línea. **Cambio que solicité el 18/12/2026.**
+
+## HU-09 Ver fotos de cada taller
+**Como** visitante **quiero** ver fotos en cada taller **para** saber qué voy a hacer.
+
+Historia que sumé el 18/12/2026.
+
+- [ ] La administración carga de 1 a 3 fotos JPG o PNG, de hasta 20 MB cada una.
+- [ ] En cada tarjeta pasan solas cada 2 segundos, en bucle, con fundido encadenado y sin controles.
+- [ ] No se mueven si la persona pidió reducir el movimiento.
+
+## HU-10 Editar un taller
+**Como** responsable de BIM **quiero** editar un taller **para** corregir o actualizar sus datos.
+
+Historia que sumé el 18/12/2026.
+
+- [ ] Con sesión, se editan nombre, descripción, cupo, fecha y hora, y fotos; sin sesión responde 401.
+- [ ] El cupo no puede quedar por debajo de las personas inscriptas.
+- [ ] Si la fecha cambia, la nueva es futura.
+- [ ] Editar no modifica las inscripciones.
+- [ ] Los talleres que ya estaban cargados reciben 3 fotos por defecto que se pueden cambiar.
